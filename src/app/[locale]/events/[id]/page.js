@@ -244,7 +244,8 @@ export default async function EventDetailPage({ params }) {
     title: event.title,
   });
   const description = isMetadataOnlyDescription(importedDescription, event) ? "" : importedDescription;
-  const schemaDescription = description || eventSummary(event, locale, { maxLength: 320 });
+  // Not `description`: without a source text it is the page's "details will be published" placeholder.
+  const schemaDescription = sourceDescription(event, { maxLength: 320 }) || eventSummary(event, locale, { maxLength: 320 });
   const displayDate = formatCardDateRange(event.startDate, event.endDate, locale);
   const locationBase = uniqueLocationParts([event.venueName, event.address]).join(", ");
   const location = uniqueLocationParts([
