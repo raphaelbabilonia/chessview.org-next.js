@@ -49,6 +49,22 @@ const timeControlLabels = {
     es: "Cl\u00e1sico",
     it: "Classico",
   },
+  // Sources also send these; without a label the page showed the raw word ("mixed").
+  classical: {
+    en: "Classical",
+    es: "Cl\u00e1sico",
+    it: "Classico",
+  },
+  mixed: {
+    en: "Mixed time controls",
+    es: "Ritmos mixtos",
+    it: "Cadenze miste",
+  },
+  bullet: {
+    en: "Bullet",
+    es: "Bullet",
+    it: "Bullet",
+  },
 };
 
 export const formatTimeControl = (value, locale = "en", fallback = "") => {
@@ -149,6 +165,34 @@ const withoutTitlePrefix = (value, title) => {
   if (!title) return text;
   const next = text.replace(new RegExp(`^${escapeRegExp(title)}\\s*[-:|]?\\s*`, "i"), "").trim();
   return next || text;
+};
+
+const eventSummaryCopy = {
+  en: { kind: "Chess tournament", links: "Dates, venue and official links on ChessView." },
+  es: { kind: "Torneo de ajedrez", links: "Fechas, sede y enlaces oficiales en ChessView." },
+  it: { kind: "Torneo di scacchi", links: "Date, sede e link ufficiali su ChessView." },
+};
+
+// The search and share text of an event page when the source gave no real description. Before
+// 28 Nov 2026 the fallback was "<title> in <city>", and with the title prefix removed every such
+// page said only "in Houston". This one states the facts a searcher looks for.
+export const eventSummary = (event = {}, locale = "en", { maxLength = 155 } = {}) => {
+  const copy = eventSummaryCopy[locale] || eventSummaryCopy.en;
+  const seen = new Set();
+  const place = [event.city, formatCountryName(event.country, locale)]
+    .map((part) => String(part || "").trim())
+    .filter((part) => part && !seen.has(part.toLowerCase()) && seen.add(part.toLowerCase()))
+    .join(", ");
+  const facts = [
+    copy.kind,
+    place,
+    event.startDate ? formatDateRange(event.startDate, event.endDate || event.startDate, locale) : "",
+    formatTimeControl(event.timeControl, locale, ""),
+  ].filter(Boolean);
+  const text = `${facts.join(" · ")}. ${copy.links}`;
+  if (text.length <= maxLength) return text;
+  const short = `${facts.join(" · ")}.`;
+  return short.length <= maxLength ? short : `${short.slice(0, Math.max(maxLength - 3, 0)).trim()}...`;
 };
 
 export const compactDescription = (value, fallback, { maxLength = 155, title = "" } = {}) => {

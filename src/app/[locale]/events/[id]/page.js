@@ -2,7 +2,7 @@ import { Clock, Database, ExternalLink, FileText, MapPin } from "lucide-react";
 import { notFound, redirect } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
 import { backendAssetUrl, getEvent } from "@/lib/api";
-import { compactDescription, formatCardDateRange, formatCountryName, formatDateRange, formatTimeControl } from "@/lib/format";
+import { compactDescription, eventSummary, formatCardDateRange, formatCountryName, formatDateRange, formatTimeControl } from "@/lib/format";
 import { pageSeoMetadata } from "@/lib/seo";
 import { metadataForPublicDisplay, organizerNameForPublicDisplay } from "@/lib/public-event";
 import { absoluteUrl } from "@/lib/site";
@@ -94,6 +94,14 @@ const isMetadataOnlyDescription = (value, event) => {
     const normalized = part.toLowerCase();
     return /^(?:\d+\s+rounds?|standard|classical|rapid|blitz|hybrid)$/.test(normalized) || knownLocationParts.includes(normalized);
   });
+};
+
+// The source's own description, when it says more than the title or the bare facts.
+const sourceDescription = (event, options) => {
+  if (!String(event.description || "").trim()) return "";
+  const text = compactDescription(event.description, "", { ...options, title: event.title });
+  if (!text || text.toLowerCase() === String(event.title || "").trim().toLowerCase()) return "";
+  return isMetadataOnlyDescription(text, event) ? "" : text;
 };
 
 const announcementDocumentFor = (event, copy) => {
@@ -199,7 +207,7 @@ export async function generateMetadata({ params }) {
   }
 
   const path = eventPath(event);
-  const description = compactDescription(event.description, `${event.title} in ${event.city}`, { title: event.title });
+  const description = sourceDescription(event) || eventSummary(event, locale);
 
   return pageSeoMetadata({
     locale,
@@ -236,7 +244,7 @@ export default async function EventDetailPage({ params }) {
     title: event.title,
   });
   const description = isMetadataOnlyDescription(importedDescription, event) ? "" : importedDescription;
-  const schemaDescription = description || `${event.title} - ${formatDateRange(event.startDate, event.endDate, locale)}`;
+  const schemaDescription = description || eventSummary(event, locale, { maxLength: 320 });
   const displayDate = formatCardDateRange(event.startDate, event.endDate, locale);
   const locationBase = uniqueLocationParts([event.venueName, event.address]).join(", ");
   const location = uniqueLocationParts([
