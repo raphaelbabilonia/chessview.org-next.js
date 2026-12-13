@@ -27,7 +27,7 @@ import {
   orientationDegreesForStep,
   zoomControlStep,
 } from "@/lib/coverageGlobeGesture";
-import { formatDateRange } from "@/lib/format";
+import { eventDates, formatDateRange } from "@/lib/format";
 import { trackAnalyticsEvent } from "@/lib/tracking";
 
 const CoverageThreeGlobe = dynamic(() => import("@/components/CoverageThreeGlobe").then((mod) => mod.CoverageThreeGlobe), {
@@ -251,7 +251,7 @@ function EventLinkList({ copy, events = [], locale, limit }) {
             <TypeBadge copy={copy} type={event.tournamentType} />
           </span>
           <span className="coverage-event-meta">
-            {[event.city, event.region, formatDateRange(event.startDate, event.endDate, locale)].filter(Boolean).join(" / ")}
+            {[event.city, event.region, formatDateRange(eventDates(event).startDate, eventDates(event).endDate, locale)].filter(Boolean).join(" / ")}
           </span>
         </Link>
       ))}
@@ -293,7 +293,7 @@ function MarkerDetails({ copy, locale, onClose, onOpenCountry, payload, variant 
           <h3>{payload.event.title}</h3>
         </div>
         <TypeBadge copy={copy} type={payload.event.tournamentType} />
-        <p>{[payload.event.city, payload.event.region, formatDateRange(payload.event.startDate, payload.event.endDate, locale)].filter(Boolean).join(" / ")}</p>
+        <p>{[payload.event.city, payload.event.region, formatDateRange(eventDates(payload.event).startDate, eventDates(payload.event).endDate, locale)].filter(Boolean).join(" / ")}</p>
         <Link className="button button-small" href={payload.event.href}>
           {copy.coverage.openEvent}<ExternalLink size={14} aria-hidden="true" />
         </Link>

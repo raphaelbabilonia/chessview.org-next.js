@@ -1,7 +1,7 @@
 import { Clock, ExternalLink, MapPin } from "lucide-react";
 import Link from "next/link";
 import { StatusBadge } from "@/components/StatusBadge";
-import { formatCardDateRange, formatCountryName, formatTimeControl } from "@/lib/format";
+import { eventDates, formatCardDateRange, formatCountryName, formatTimeControl } from "@/lib/format";
 import { countryHref, localizedEventHref } from "@/lib/tournament";
 
 const hostnameFor = (href) => {
@@ -43,7 +43,8 @@ const roundsLabel = (copy, count) => {
 
 export function EventCard({ copy, event, locale }) {
   const locationLabel = [event.city, formatCountryName(event.country, locale)].filter(Boolean).join(", ");
-  const cardDate = formatCardDateRange(event.startDate, event.endDate, locale);
+  const days = eventDates(event);
+  const cardDate = formatCardDateRange(days.startDate, days.endDate, locale);
   const timeControl = formatTimeControl(event.timeControl, locale, copy.card.timeControlTba);
   const timeDetails = [timeControl, roundsLabel(copy, event.roundsCount)].filter(Boolean).join(" - ");
   const sourceInfo = originalSiteInfo(event);

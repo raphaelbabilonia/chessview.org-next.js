@@ -2,7 +2,7 @@ import { Clock, Database, ExternalLink, FileText, MapPin } from "lucide-react";
 import { notFound, redirect } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
 import { backendAssetUrl, getEvent } from "@/lib/api";
-import { compactDescription, eventSummary, formatCardDateRange, formatCountryName, formatDateRange, formatTimeControl } from "@/lib/format";
+import { compactDescription, eventDates, eventSummary, formatCardDateRange, formatCountryName, formatDateRange, formatTimeControl } from "@/lib/format";
 import { pageSeoMetadata } from "@/lib/seo";
 import { metadataForPublicDisplay, organizerNameForPublicDisplay } from "@/lib/public-event";
 import { absoluteUrl } from "@/lib/site";
@@ -246,7 +246,8 @@ export default async function EventDetailPage({ params }) {
   const description = isMetadataOnlyDescription(importedDescription, event) ? "" : importedDescription;
   // Not `description`: without a source text it is the page's "details will be published" placeholder.
   const schemaDescription = sourceDescription(event, { maxLength: 320 }) || eventSummary(event, locale, { maxLength: 320 });
-  const displayDate = formatCardDateRange(event.startDate, event.endDate, locale);
+  const days = eventDates(event);
+  const displayDate = formatCardDateRange(days.startDate, days.endDate, locale);
   const locationBase = uniqueLocationParts([event.venueName, event.address]).join(", ");
   const location = uniqueLocationParts([
     locationBase,
@@ -364,7 +365,7 @@ export default async function EventDetailPage({ params }) {
           <dl className="detail-list">
             <div>
               <dt>{copy.event.dates}</dt>
-              <dd>{formatDateRange(event.startDate, event.endDate, locale)}</dd>
+              <dd>{formatDateRange(days.startDate, days.endDate, locale)}</dd>
             </div>
             <div>
               <dt>{copy.event.location}</dt>

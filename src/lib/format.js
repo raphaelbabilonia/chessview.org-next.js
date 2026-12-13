@@ -107,6 +107,77 @@ const validDate = (value) => {
   return Number.isNaN(date.getTime()) ? null : date;
 };
 
+// The time zone of each country whose events arrive with real times (Vesus sends instants: a start at 00:00 in Rome
+// is 22:00 UTC the day before). A country with several zones takes the one most of its events use. Unknown: UTC.
+const COUNTRY_TIME_ZONES = {
+  Argentina: "America/Argentina/Buenos_Aires",
+  Aruba: "America/Aruba",
+  Austria: "Europe/Vienna",
+  Belgium: "Europe/Brussels",
+  Brazil: "America/Sao_Paulo",
+  Bulgaria: "Europe/Sofia",
+  Chile: "America/Santiago",
+  Colombia: "America/Bogota",
+  Croatia: "Europe/Zagreb",
+  "Czech Republic": "Europe/Prague",
+  France: "Europe/Paris",
+  Germany: "Europe/Berlin",
+  Greece: "Europe/Athens",
+  Hungary: "Europe/Budapest",
+  India: "Asia/Kolkata",
+  Italy: "Europe/Rome",
+  Malta: "Europe/Malta",
+  Mexico: "America/Mexico_City",
+  Netherlands: "Europe/Amsterdam",
+  Nigeria: "Africa/Lagos",
+  Paraguay: "America/Asuncion",
+  Peru: "America/Lima",
+  Poland: "Europe/Warsaw",
+  Portugal: "Europe/Lisbon",
+  Romania: "Europe/Bucharest",
+  "San Marino": "Europe/San_Marino",
+  Serbia: "Europe/Belgrade",
+  Slovakia: "Europe/Bratislava",
+  Slovenia: "Europe/Ljubljana",
+  Spain: "Europe/Madrid",
+  Switzerland: "Europe/Zurich",
+  "United Kingdom": "Europe/London",
+  England: "Europe/London",
+  Uruguay: "America/Montevideo",
+  "Vatican City": "Europe/Vatican",
+  Venezuela: "America/Caracas",
+};
+
+// The map's events carry the country as an object ({ country, label, ... }) and a countryLabel; pages carry a name.
+const countryName = (event) =>
+  typeof event.country === "object" && event.country
+    ? event.country.country || event.country.label || ""
+    : event.country || event.countryLabel || "";
+
+export const eventTimeZone = (event = {}) => COUNTRY_TIME_ZONES[String(countryName(event)).trim()] || "UTC";
+
+const isUtcMidnight = (date) =>
+  !date.getUTCHours() && !date.getUTCMinutes() && !date.getUTCSeconds() && !date.getUTCMilliseconds();
+
+// The calendar day a stored value falls on, as UTC midnight so the formatters below show it unchanged. Date-only
+// values are stored at UTC midnight and stay as they are; a timed value takes the day of the event's own zone
+// (TW-1623: "Memorial Giancarlo Gervasi" starts 2026-07-31T22:00Z, which is 1 Aug in Italy).
+export const eventDay = (value, timeZone = "UTC") => {
+  const date = validDate(value);
+  if (!date || timeZone === "UTC" || isUtcMidnight(date)) return value;
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat("en-CA", { timeZone, year: "numeric", month: "2-digit", day: "2-digit" })
+      .formatToParts(date)
+      .map((part) => [part.type, part.value]),
+  );
+  return `${parts.year}-${parts.month}-${parts.day}T00:00:00.000Z`;
+};
+
+export const eventDates = (event = {}) => {
+  const timeZone = eventTimeZone(event);
+  return { startDate: eventDay(event.startDate, timeZone), endDate: eventDay(event.endDate, timeZone) };
+};
+
 export const formatCardDateRange = (start, end, locale = "en") => {
   const startDate = validDate(start);
   const endDate = validDate(end) || startDate;
@@ -183,10 +254,11 @@ export const eventSummary = (event = {}, locale = "en", { maxLength = 155 } = {}
     .map((part) => String(part || "").trim())
     .filter((part) => part && !seen.has(part.toLowerCase()) && seen.add(part.toLowerCase()))
     .join(", ");
+  const days = eventDates(event);
   const facts = [
     copy.kind,
     place,
-    event.startDate ? formatDateRange(event.startDate, event.endDate || event.startDate, locale) : "",
+    days.startDate ? formatDateRange(days.startDate, days.endDate || days.startDate, locale) : "",
     formatTimeControl(event.timeControl, locale, ""),
   ].filter(Boolean);
   const text = `${facts.join(" · ")}. ${copy.links}`;
