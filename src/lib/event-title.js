@@ -11,5 +11,8 @@ export const cleanEventTitle = (title) => {
   return text || String(title || "");
 };
 
+// "Vesus API" is how a feed is called inside; a reader knows the site as Vesus.
+export const displaySourceName = (name) => String(name || "").replace(/\s+API$/i, "").trim();
+
 export const withCleanTitle = (event) =>
   event && typeof event === "object" && event.title ? { ...event, title: cleanEventTitle(event.title) } : event;

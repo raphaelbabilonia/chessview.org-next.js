@@ -1,6 +1,7 @@
 import { Clock, ExternalLink, MapPin } from "lucide-react";
 import Link from "next/link";
 import { StatusBadge } from "@/components/StatusBadge";
+import { displaySourceName } from "@/lib/event-title";
 import { eventDates, formatCardDateRange, formatCountryName, formatTimeControl } from "@/lib/format";
 import { countryHref, localizedEventHref } from "@/lib/tournament";
 
@@ -26,7 +27,7 @@ const originalSiteInfo = (event) => {
   const href = event.websiteUrl || website?.url || event.source?.url || source?.url || firstLink?.url || "";
   if (!href) return null;
 
-  const sourceName = String(event.source?.name || "").trim();
+  const sourceName = displaySourceName(event.source?.name);
   const label = sourceName && sameHost(href, event.source?.url) ? sourceName : hostnameFor(href) || sourceName;
 
   return {
@@ -48,7 +49,7 @@ export function EventCard({ copy, event, locale }) {
   const timeControl = formatTimeControl(event.timeControl, locale, copy.card.timeControlTba);
   const timeDetails = [timeControl, roundsLabel(copy, event.roundsCount)].filter(Boolean).join(" - ");
   const sourceInfo = originalSiteInfo(event);
-  const sourceName = event.source?.name || event.sourceOrganizerName || copy.event.source;
+  const sourceName = displaySourceName(event.source?.name) || event.sourceOrganizerName || copy.event.source;
 
   return (
     <article className="event-card">

@@ -7,7 +7,7 @@ import { ThemeToggle } from "./ThemeToggle";
 export function SiteHeader({ copy, locale }) {
   return (
     <header className="site-header">
-      <Link className="brand" href={`/${locale}`}>
+      <Link aria-label="ChessView" className="brand" href={`/${locale}`}>
         <ChessViewLogo className="brand-logo brand-logo-light" height={56} />
         <ChessViewLogo alt="" ariaHidden className="brand-logo brand-logo-dark" height={56} variant="reversed" />
       </Link>

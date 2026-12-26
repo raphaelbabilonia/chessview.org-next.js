@@ -267,7 +267,7 @@ export default async function EventDetailPage({ params }) {
   const timeControl = formatTimeControl(event.timeControl, locale, copy.event.timeControlTba);
   const sectionNames = uniqueValues((event.sections || []).map((section) => section.name)).join(", ");
   const primaryLink = originalSiteLink(event, copy);
-  const sourceName = event.source?.name || copy.event.tba;
+  const sourceName = displaySourceName(event.source?.name) || copy.event.tba;
   const announcementDocument = announcementDocumentFor(event, copy);
   const announcementHref = announcementDocument ? documentHref(announcementDocument) : "";
   const metadata = metadataForPublicDisplay(event.metadata);

@@ -27,6 +27,7 @@
   --primary: var(--cv-color-navy-900);
   --primary-strong: #061833;
   --accent: var(--cv-color-gold-600);
+  --accent-text: #7a6122;
   --success: #1f7a4d;
   --warning: #9a6819;
   --danger: #b64242;
@@ -49,6 +50,7 @@
     --primary: #fdfcfd;
     --primary-strong: #ffffff;
     --accent: #d2b359;
+    --accent-text: #d2b359;
     --success: #7dd7a8;
     --warning: #f0c267;
     --danger: #ff9292;
@@ -69,6 +71,7 @@
   --primary: var(--cv-color-navy-900);
   --primary-strong: #061833;
   --accent: var(--cv-color-gold-600);
+  --accent-text: #7a6122;
   --success: #1f7a4d;
   --warning: #9a6819;
   --danger: #b64242;
@@ -88,6 +91,7 @@
   --primary: #fdfcfd;
   --primary-strong: #ffffff;
   --accent: #d2b359;
+  --accent-text: #d2b359;
   --success: #7dd7a8;
   --warning: #f0c267;
   --danger: #ff9292;
@@ -533,7 +537,7 @@ img {
 }
 
 .eyebrow {
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: 0.76rem;
   font-weight: 950;
   letter-spacing: 0;
@@ -1566,7 +1570,7 @@ body.coverage-fullscreen-lock {
 
 .compact-news-card h3 a:hover,
 .compact-news-card h3 a:focus-visible {
-  color: var(--accent);
+  color: var(--accent-text);
   outline: none;
 }
 
@@ -1582,7 +1586,7 @@ body.coverage-fullscreen-lock {
 
 .compact-news-link:hover,
 .compact-news-link:focus-visible {
-  color: var(--accent);
+  color: var(--accent-text);
   outline: none;
 }
 
@@ -1683,7 +1687,7 @@ body.coverage-fullscreen-lock {
 
 .event-card-date-secondary {
   margin-top: 0.2rem;
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: 0.78rem;
   font-weight: 950;
 }
@@ -1753,7 +1757,7 @@ body.coverage-fullscreen-lock {
 .event-meta-grid a:focus-visible,
 .news-card h3 a:hover,
 .news-card h3 a:focus-visible {
-  color: var(--accent);
+  color: var(--accent-text);
   outline: none;
 }
 
@@ -2746,7 +2750,7 @@ textarea:focus {
 }
 
 .repository-card strong {
-  color: var(--accent);
+  color: var(--accent-text);
   font-size: 0.84rem;
   font-weight: 950;
 }

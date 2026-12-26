@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { formatCountryName, inCountry } from "../../src/lib/country-names.js";
-import { cleanEventTitle } from "../../src/lib/event-title.js";
+import { cleanEventTitle, displaySourceName } from "../../src/lib/event-title.js";
 
 test("every country is named in the reader's language", () => {
   const italian = { Greece: "Grecia", Germany: "Germania", Czechia: "Cechia", "Czech Republic": "Cechia", Turkey: "Turchia", England: "Inghilterra", "Bosnia and Herzegovina": "Bosnia ed Erzegovina", "Chinese Taipei": "Taipei Cinese", "United States": "Stati Uniti", Netherlands: "Paesi Bassi", Russia: "Russia", Serbia: "Serbia", Vietnam: "Vietnam" };
@@ -21,6 +21,11 @@ test("the country page heading reads naturally", () => {
   assert.equal(inCountry("Netherlands", "it"), "nei Paesi Bassi");
   assert.equal(inCountry("Italy", "it"), "in Italia");
   assert.equal(inCountry("Italy", "es"), "en Italia");
+});
+
+test("a feed is shown by the name readers know", () => {
+  assert.equal(displaySourceName("Vesus API"), "Vesus");
+  assert.equal(displaySourceName("Chess-Results"), "Chess-Results");
 });
 
 test("titles lose escaped entities and decoration, never words", () => {

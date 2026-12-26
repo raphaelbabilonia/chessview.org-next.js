@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import { EventCard } from "@/components/EventCard";
 import { Pagination } from "@/components/Pagination";
+import { displaySourceName } from "@/lib/event-title";
 import { labelFromSlug, loadEventGroup } from "@/lib/event-groups";
 import { paginate } from "@/lib/pagination";
 import { noIndexFollowRobots, pageSeoMetadata } from "@/lib/seo";
@@ -26,8 +27,8 @@ export async function generateMetadata({ params, searchParams }) {
   const metadata = pageSeoMetadata({
     locale,
     path,
-    title: `${copy.events.sourceTitle} ${label}`,
-    description: `${copy.events.sourceTitle} ${label}: ${copy.events.listingFacts}`,
+    title: `${copy.events.sourceTitle} ${displaySourceName(label)}`,
+    description: `${copy.events.sourceTitle} ${displaySourceName(label)}: ${copy.events.listingFacts}`,
   });
   if (!error && events.length < 5) metadata.robots = noIndexFollowRobots;
   return metadata;
@@ -50,7 +51,7 @@ export default async function SourceEventsPage({ params, searchParams }) {
       <section className="page-header">
         <p className="eyebrow">{copy.events.source}</p>
         <h1>
-          {copy.events.sourceTitle} {label}
+          {copy.events.sourceTitle} {displaySourceName(label)}
         </h1>
       </section>
 

@@ -36,6 +36,7 @@ export function NewsCard({ copy, item, locale }) {
   return (
     <article className="news-card">
       <a
+        aria-hidden="true"
         className="news-card-image"
         data-tracking-entity-id={item.id}
         data-tracking-entity-title={item.title}
@@ -45,6 +46,7 @@ export function NewsCard({ copy, item, locale }) {
         data-tracking-placement="news_card_image"
         href={item.url}
         rel="noreferrer"
+        tabIndex={-1}
         target="_blank"
       >
         <img alt="" loading="lazy" referrerPolicy="no-referrer" src={item.imageUrl} />

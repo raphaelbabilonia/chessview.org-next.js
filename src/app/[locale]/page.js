@@ -27,6 +27,7 @@ function CompactNewsCard({ copy, item, locale }) {
   return (
     <article className="compact-news-card">
       <a
+        aria-hidden="true"
         className="compact-news-image"
         data-tracking-entity-id={item.id}
         data-tracking-entity-title={item.title}
@@ -36,6 +37,7 @@ function CompactNewsCard({ copy, item, locale }) {
         data-tracking-placement="home_news_image"
         href={item.url}
         rel="noreferrer"
+        tabIndex={-1}
         target="_blank"
       >
         <img alt="" loading="lazy" referrerPolicy="no-referrer" src={item.imageUrl} />
