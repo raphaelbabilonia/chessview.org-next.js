@@ -1,42 +1,26 @@
 import { notFound } from "next/navigation";
 import { EventCard } from "@/components/EventCard";
 import { Pagination } from "@/components/Pagination";
-import { getAllUpcomingEvents } from "@/lib/api";
 import { inCountry } from "@/lib/country-names";
+import { labelFromSlug, loadEventGroup } from "@/lib/event-groups";
 import { paginate } from "@/lib/pagination";
 import { noIndexFollowRobots, pageSeoMetadata } from "@/lib/seo";
-import { countryHref, slugifySegment } from "@/lib/tournament";
+import { countryHref } from "@/lib/tournament";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 
 const EVENTS_PER_PAGE = 30;
 const pageQuery = (page) => (page > 1 ? `?page=${page}` : "");
 
-const titleCase = (value) =>
-  String(value || "global")
-    .split("-")
-    .filter(Boolean)
-    .map((part) => `${part.charAt(0).toUpperCase()}${part.slice(1)}`)
-    .join(" ");
-
-async function loadCountryEvents(countrySlug) {
-  const label = titleCase(countrySlug);
-  const { data: events, error } = await getAllUpcomingEvents({ country: label });
-  return {
-    data: events.filter((event) => slugifySegment(event.country || "global") === countrySlug),
-    error,
-  };
-}
-
 export async function generateMetadata({ params, searchParams }) {
   const { country, locale } = await params;
   if (!isLocale(locale)) notFound();
 
   const copy = getDictionary(locale);
-  const { data: events, error } = await loadCountryEvents(country);
+  const { data: events, error } = await loadEventGroup("country", country);
   if (!error && events.length === 0) notFound();
 
-  const label = events[0]?.country || titleCase(country);
+  const label = events[0]?.country || labelFromSlug(country);
   const heading = `${copy.events.countryTitle} ${inCountry(label, locale)}`;
   const { meta } = paginate(events, (await searchParams)?.page, EVENTS_PER_PAGE);
   const path = countryHref(label) + pageQuery(meta.page);
@@ -56,11 +40,11 @@ export default async function CountryEventsPage({ params, searchParams }) {
   if (!isLocale(locale)) notFound();
 
   const copy = getDictionary(locale);
-  const { data: events, error } = await loadCountryEvents(country);
+  const { data: events, error } = await loadEventGroup("country", country);
   if (!error && events.length === 0) notFound();
-  const place = inCountry(events[0]?.country || titleCase(country), locale);
+  const place = inCountry(events[0]?.country || labelFromSlug(country), locale);
   const { items, meta } = paginate(events, (await searchParams)?.page, EVENTS_PER_PAGE);
-  const hrefFor = (page) => `/${locale}${countryHref(events[0]?.country || titleCase(country))}${pageQuery(page)}`;
+  const hrefFor = (page) => `/${locale}${countryHref(events[0]?.country || labelFromSlug(country))}${pageQuery(page)}`;
 
   return (
     <main className="page">

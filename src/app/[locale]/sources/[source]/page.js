@@ -1,38 +1,22 @@
 import { notFound } from "next/navigation";
 import { EventCard } from "@/components/EventCard";
 import { Pagination } from "@/components/Pagination";
-import { getAllUpcomingEvents } from "@/lib/api";
+import { labelFromSlug, loadEventGroup } from "@/lib/event-groups";
 import { paginate } from "@/lib/pagination";
 import { noIndexFollowRobots, pageSeoMetadata } from "@/lib/seo";
-import { slugifySegment, sourceHref } from "@/lib/tournament";
+import { sourceHref } from "@/lib/tournament";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 
 const EVENTS_PER_PAGE = 30;
 const pageQuery = (page) => (page > 1 ? `?page=${page}` : "");
 
-const labelFromSlug = (value) =>
-  String(value || "source")
-    .split("-")
-    .filter(Boolean)
-    .map((part) => `${part.charAt(0).toUpperCase()}${part.slice(1)}`)
-    .join(" ");
-
-async function loadSourceEvents(sourceSlug) {
-  const label = labelFromSlug(sourceSlug);
-  const { data: events, error } = await getAllUpcomingEvents({ source: label });
-  return {
-    data: events.filter((event) => slugifySegment(event.source?.name || "unknown") === sourceSlug),
-    error,
-  };
-}
-
 export async function generateMetadata({ params, searchParams }) {
   const { locale, source } = await params;
   if (!isLocale(locale)) notFound();
 
   const copy = getDictionary(locale);
-  const { data: events, error } = await loadSourceEvents(source);
+  const { data: events, error } = await loadEventGroup("source", source);
   if (!error && events.length === 0) notFound();
 
   const label = events[0]?.source?.name || labelFromSlug(source);
@@ -54,7 +38,7 @@ export default async function SourceEventsPage({ params, searchParams }) {
   if (!isLocale(locale)) notFound();
 
   const copy = getDictionary(locale);
-  const { data: events, error } = await loadSourceEvents(source);
+  const { data: events, error } = await loadEventGroup("source", source);
   if (!error && events.length === 0) notFound();
 
   const label = events[0]?.source?.name || labelFromSlug(source);
