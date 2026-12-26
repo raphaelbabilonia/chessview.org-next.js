@@ -39,6 +39,9 @@ const chessNames = {
   wales: { es: "Gales", it: "Galles" },
 };
 
+// The spelling in the tournament data, where it is not the standard one.
+const writtenAs = { BA: "Bosnia and Herzegovina", CI: "Ivory Coast", FO: "Faroer Islands", HK: "Hong Kong", MM: "Myanmar", MO: "Macau", TR: "Turkey" };
+
 let codesByName;
 const regionCode = (name) => {
   if (!codesByName) {
@@ -67,6 +70,26 @@ export const formatCountryName = (country, locale = "en") => {
   if (!code) return country;
   displayNames[locale] ||= new Intl.DisplayNames([locale], { type: "region", fallback: "none" });
   return displayNames[locale].of(code) || country;
+};
+
+const sourceNames = {};
+// What a reader types, "Germania" or "Alemania", as the sources write it: "Germany". Anything that is not a whole
+// country name in the reader's language is left as typed.
+export const sourceCountryName = (typed, locale = "en") => {
+  const name = plain(typed);
+  if (!name || locale === "en") return typed;
+  if (!sourceNames[locale]) {
+    const names = new Map();
+    regionCode("");
+    const english = new Intl.DisplayNames(["en"], { type: "region" });
+    const local = new Intl.DisplayNames([locale], { type: "region" });
+    for (const code of new Set(codesByName.values())) names.set(plain(local.of(code)), writtenAs[code] || english.of(code));
+    for (const [source, labels] of Object.entries(chessNames)) {
+      names.set(plain(labels[locale]), source.replace(/(^| )[a-z]/g, (letter) => letter.toUpperCase()));
+    }
+    sourceNames[locale] = names;
+  }
+  return sourceNames[locale].get(name) || typed;
 };
 
 const enArticle = /^(?:United |Netherlands$|Philippines$|Czech Republic$|Isle of |Dominican Republic$|.* Islands$|Bahamas$|Maldives$)/;

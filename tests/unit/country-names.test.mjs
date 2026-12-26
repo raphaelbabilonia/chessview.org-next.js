@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { formatCountryName, inCountry } from "../../src/lib/country-names.js";
+import { formatCountryName, inCountry, sourceCountryName } from "../../src/lib/country-names.js";
 import { cleanEventTitle, displaySourceName } from "../../src/lib/event-title.js";
 
 test("every country is named in the reader's language", () => {
@@ -14,6 +14,16 @@ test("an unknown or empty country stays as the source wrote it", () => {
   assert.equal(formatCountryName("Atlantis", "it"), "Atlantis");
   assert.equal(formatCountryName("", "it"), "");
   assert.equal(formatCountryName(undefined, "it"), undefined);
+});
+
+test("a country typed in the reader's language finds its tournaments", () => {
+  assert.equal(sourceCountryName("Italia", "it"), "Italy");
+  assert.equal(sourceCountryName("germania", "it"), "Germany");
+  assert.equal(sourceCountryName("Alemania", "es"), "Germany");
+  assert.equal(sourceCountryName("Turchia", "it"), "Turkey");
+  assert.equal(sourceCountryName("Inghilterra", "it"), "England");
+  assert.equal(sourceCountryName("espana", "es"), "Spain");
+  for (const typed of ["Germany", "Milano", "Ital", ""]) assert.equal(sourceCountryName(typed, "it"), typed);
 });
 
 test("the country page heading reads naturally", () => {

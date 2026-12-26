@@ -6,6 +6,7 @@ import { Pagination } from "@/components/Pagination";
 import { TrackableForm } from "@/components/TrackableForm";
 import { getEvents, todayIsoDate } from "@/lib/api";
 import { eventListCanonicalPath, eventListHasQueryState } from "@/lib/event-list-query";
+import { sourceCountryName } from "@/lib/country-names";
 import { pageFrom, renderTemplate } from "@/lib/pagination";
 import { noIndexFollowRobots, pageSeoMetadata } from "@/lib/seo";
 import { isLocale } from "@/i18n/config";
@@ -67,6 +68,8 @@ export default async function EventsPage({ params, searchParams }) {
   };
   const requestFilters = {
     ...filters,
+    country: sourceCountryName(filters.country, locale),
+    search: sourceCountryName(filters.search, locale),
     from: requestedFrom,
     activeFrom: requestedFrom ? "" : defaultFrom,
     limit: EVENTS_PAGE_SIZE,
