@@ -11,7 +11,7 @@ export function SiteFooter({ copy, locale }) {
           <ChessViewLogo alt="" ariaHidden className="footer-logo footer-logo-dark" height={40} variant="reversed" />
           <p>{copy.site.description}</p>
         </div>
-        <nav className="footer-links" aria-label="Footer navigation">
+        <nav className="footer-links" aria-label={copy.nav.footerLabel}>
           <Link href={`/${locale}/events`}>
             <Trophy size={16} aria-hidden="true" />
             {copy.nav.events}
@@ -22,11 +22,11 @@ export function SiteFooter({ copy, locale }) {
           </Link>
           <Link href={`/${locale}/terms`}>
             <FileText size={16} aria-hidden="true" />
-            Terms
+            {copy.nav.terms}
           </Link>
           <Link href={`/${locale}/privacy`}>
             <ShieldCheck size={16} aria-hidden="true" />
-            Privacy
+            {copy.nav.privacy}
           </Link>
           <Link
             data-tracking-event="collaboration_entry_click"

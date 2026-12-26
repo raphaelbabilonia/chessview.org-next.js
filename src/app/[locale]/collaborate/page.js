@@ -13,6 +13,8 @@ const copyByLocale = {
       "ChessView is open source, and its public discovery layer can also be improved by external agents that submit source-first tournament and news metadata for review.",
     agents: "Collaborate with agents",
     github: "Open source code",
+    agentsLabel: "Agents",
+    policyLabel: "Policy",
     repositories: "Repositories",
     workflow: "How agent collaboration works",
     principles: "Boundaries",
@@ -46,6 +48,8 @@ const copyByLocale = {
       "ChessView es open source, y su capa pública de descubrimiento también puede mejorar con agentes externos que envían metadatos de torneos y noticias para revisión.",
     agents: "Colaborar con agentes",
     github: "Código open source",
+    agentsLabel: "Agentes",
+    policyLabel: "Reglas",
     repositories: "Repositorios",
     workflow: "Cómo funciona",
     principles: "Límites",
@@ -79,6 +83,8 @@ const copyByLocale = {
       "ChessView è open source, e il suo livello pubblico di scoperta può migliorare anche con agenti esterni che inviano metadati di tornei e notizie per la revisione.",
     agents: "Collabora con agenti",
     github: "Codice open source",
+    agentsLabel: "Agenti",
+    policyLabel: "Regole",
     repositories: "Repository",
     workflow: "Come funziona",
     principles: "Confini",
@@ -163,7 +169,7 @@ export default async function CollaboratePage({ params }) {
       <section className="page-section collaboration-band" aria-labelledby="workflow-title">
         <div className="section-heading">
           <div>
-            <p className="eyebrow">Agents</p>
+            <p className="eyebrow">{copy.agentsLabel}</p>
             <h2 id="workflow-title">{copy.workflow}</h2>
           </div>
         </div>
@@ -220,7 +226,7 @@ export default async function CollaboratePage({ params }) {
       <section className="page-section collaboration-band" aria-labelledby="boundaries-title">
         <div className="section-heading">
           <div>
-            <p className="eyebrow">Policy</p>
+            <p className="eyebrow">{copy.policyLabel}</p>
             <h2 id="boundaries-title">{copy.principles}</h2>
           </div>
         </div>

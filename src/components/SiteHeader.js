@@ -11,7 +11,7 @@ export function SiteHeader({ copy, locale }) {
         <ChessViewLogo className="brand-logo brand-logo-light" height={56} />
         <ChessViewLogo alt="" ariaHidden className="brand-logo brand-logo-dark" height={56} variant="reversed" />
       </Link>
-      <nav className="site-nav" aria-label="Main navigation">
+      <nav className="site-nav" aria-label={copy.nav.mainLabel}>
         <Link href={`/${locale}/events`}>
           <CalendarSearch size={18} aria-hidden="true" />
           {copy.nav.events}

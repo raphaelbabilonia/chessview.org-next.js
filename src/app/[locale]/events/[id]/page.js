@@ -434,7 +434,7 @@ export default async function EventDetailPage({ params }) {
                 <Database size={18} aria-hidden="true" />
                 {copy.event.metadataToggle}
               </span>
-              <span>{metadata.enrichmentStatus || copy.event.metadataStatusPartial}</span>
+              <span>{!metadata.enrichmentStatus || metadata.enrichmentStatus === "partial" ? copy.event.metadataStatusPartial : metadata.enrichmentStatus}</span>
             </summary>
             {metadata.summary ? <p>{metadata.summary}</p> : <p>{copy.event.metadataIntro}</p>}
             <div className="metadata-grid">

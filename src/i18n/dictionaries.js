@@ -13,6 +13,10 @@ const dictionaries = {
       source: "Source",
       language: "Language",
       theme: "Toggle theme",
+      terms: "Terms",
+      privacy: "Privacy",
+      mainLabel: "Main navigation",
+      footerLabel: "Footer navigation",
     },
     home: {
       eyebrow: "Open source chess discovery",
@@ -351,6 +355,10 @@ const dictionaries = {
       source: "Código",
       language: "Idioma",
       theme: "Cambiar tema",
+      terms: "Términos",
+      privacy: "Privacidad",
+      mainLabel: "Navegación principal",
+      footerLabel: "Navegación al pie",
     },
     home: {
       eyebrow: "Descubrimiento open source de ajedrez",
@@ -689,6 +697,10 @@ const dictionaries = {
       source: "Codice",
       language: "Lingua",
       theme: "Cambia tema",
+      terms: "Termini",
+      privacy: "Privacy",
+      mainLabel: "Navigazione principale",
+      footerLabel: "Navigazione a fondo pagina",
     },
     home: {
       eyebrow: "Scoperta open source degli scacchi",
