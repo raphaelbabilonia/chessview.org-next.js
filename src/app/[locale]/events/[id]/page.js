@@ -2,6 +2,7 @@ import { Clock, Database, ExternalLink, FileText, MapPin } from "lucide-react";
 import { notFound, redirect } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
 import { backendAssetUrl, getEvent } from "@/lib/api";
+import { displaySourceName } from "@/lib/event-title";
 import { compactDescription, eventDates, eventSummary, formatCardDateRange, formatCountryName, formatDateRange, formatTimeControl } from "@/lib/format";
 import { pageSeoMetadata } from "@/lib/seo";
 import { metadataForPublicDisplay, organizerNameForPublicDisplay } from "@/lib/public-event";
