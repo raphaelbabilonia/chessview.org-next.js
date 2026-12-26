@@ -2,10 +2,12 @@ import { ExternalLink, Search } from "lucide-react";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
 import { NewsCard } from "@/components/NewsCard";
+import { Pagination } from "@/components/Pagination";
 import { TrackableForm } from "@/components/TrackableForm";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getNewsItems } from "@/lib/news";
+import { pageFrom, renderTemplate } from "@/lib/pagination";
 import { pageSeoMetadata } from "@/lib/seo";
 import { siteConfig } from "@/lib/site";
 
@@ -19,11 +21,6 @@ const getParam = (params, key) => {
   return Array.isArray(value) ? value[0] || "" : value || "";
 };
 
-const getPage = (params) => {
-  const page = Number(getParam(params, "page"));
-  return Number.isFinite(page) && page > 0 ? Math.trunc(page) : 1;
-};
-
 const buildPageHref = (locale, filters, page) => {
   const params = new URLSearchParams();
   newsFilterParamKeys.forEach((key) => {
@@ -33,102 +30,6 @@ const buildPageHref = (locale, filters, page) => {
   const query = params.toString();
   return `/${locale}/news${query ? `?${query}` : ""}`;
 };
-
-const renderTemplate = (template, values) =>
-  Object.entries(values).reduce((text, [key, value]) => text.replaceAll(`{${key}}`, String(value)), template);
-
-const getPageItems = (currentPage, totalPages) => {
-  if (totalPages <= 7) {
-    return Array.from({ length: totalPages }, (_, index) => index + 1);
-  }
-
-  const pages = new Set([1, totalPages, currentPage, currentPage - 1, currentPage + 1]);
-  if (currentPage <= 4) {
-    [2, 3, 4, 5].forEach((page) => pages.add(page));
-  }
-  if (currentPage >= totalPages - 3) {
-    [totalPages - 4, totalPages - 3, totalPages - 2, totalPages - 1].forEach((page) => pages.add(page));
-  }
-
-  const sortedPages = [...pages].filter((page) => page >= 1 && page <= totalPages).sort((a, b) => a - b);
-  return sortedPages.reduce((items, page, index) => {
-    if (index > 0 && page - sortedPages[index - 1] > 1) {
-      items.push(`ellipsis-${page}`);
-    }
-    items.push(page);
-    return items;
-  }, []);
-};
-
-function PaginationNav({ copy, locale, linkFilters, meta }) {
-  if (!meta?.pages || meta.pages <= 1) return null;
-
-  const pageLabel = renderTemplate(copy.news.pageLabel, {
-    page: meta.page,
-    pages: meta.pages,
-  });
-
-  return (
-    <nav className="pagination" aria-label={copy.news.pagination}>
-      <p className="pagination-status">{pageLabel}</p>
-      <div className="pagination-controls">
-        {meta.hasPrev ? (
-          <a className="pagination-action" href={buildPageHref(locale, linkFilters, meta.page - 1)} aria-label={copy.news.previous}>
-            <span className="pagination-action-icon" aria-hidden="true">
-              &lsaquo;
-            </span>
-            <span className="pagination-action-label">{copy.news.previous}</span>
-          </a>
-        ) : (
-          <span className="pagination-action pagination-disabled" aria-disabled="true">
-            <span className="pagination-action-icon" aria-hidden="true">
-              &lsaquo;
-            </span>
-            <span className="pagination-action-label">{copy.news.previous}</span>
-          </span>
-        )}
-        <div className="pagination-pages" aria-label={pageLabel}>
-          {getPageItems(meta.page, meta.pages).map((item) =>
-            typeof item === "number" ? (
-              item === meta.page ? (
-                <span className="pagination-page is-current" aria-current="page" key={item}>
-                  {item}
-                </span>
-              ) : (
-                <a className="pagination-page" href={buildPageHref(locale, linkFilters, item)} key={item}>
-                  {item}
-                </a>
-              )
-            ) : (
-              <span className="pagination-page pagination-ellipsis" aria-hidden="true" key={item}>
-                ...
-              </span>
-            )
-          )}
-        </div>
-        {meta.hasNext ? (
-          <a
-            className="pagination-action pagination-action-primary"
-            href={buildPageHref(locale, linkFilters, meta.page + 1)}
-            aria-label={copy.news.next}
-          >
-            <span className="pagination-action-label">{copy.news.next}</span>
-            <span className="pagination-action-icon" aria-hidden="true">
-              &rsaquo;
-            </span>
-          </a>
-        ) : (
-          <span className="pagination-action pagination-disabled" aria-disabled="true">
-            <span className="pagination-action-label">{copy.news.next}</span>
-            <span className="pagination-action-icon" aria-hidden="true">
-              &rsaquo;
-            </span>
-          </span>
-        )}
-      </div>
-    </nav>
-  );
-}
 
 export async function generateMetadata({ params }) {
   const { locale } = await params;
@@ -149,7 +50,7 @@ export default async function NewsPage({ params, searchParams }) {
 
   const copy = getDictionary(locale);
   const query = await searchParams;
-  const page = getPage(query);
+  const page = pageFrom(getParam(query, "page"));
   const filters = {
     search: getParam(query, "search"),
     source: getParam(query, "source"),
@@ -230,13 +131,13 @@ export default async function NewsPage({ params, searchParams }) {
           <div className="results-toolbar">
             <p>{resultSummary}</p>
           </div>
-          <PaginationNav copy={copy} locale={locale} linkFilters={filters} meta={paginationMeta} />
+          <Pagination copy={copy.news} hrefFor={(page) => buildPageHref(locale, filters, page)} meta={paginationMeta} />
           <section className="news-grid news-grid-large" aria-label={copy.news.latest}>
             {pageItems.map((item) => (
               <NewsCard copy={copy} item={item} key={item.id} locale={locale} />
             ))}
           </section>
-          <PaginationNav copy={copy} locale={locale} linkFilters={filters} meta={paginationMeta} />
+          <Pagination copy={copy.news} hrefFor={(page) => buildPageHref(locale, filters, page)} meta={paginationMeta} />
         </>
       ) : null}
 

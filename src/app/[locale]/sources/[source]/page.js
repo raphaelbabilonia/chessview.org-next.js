@@ -1,10 +1,15 @@
 import { notFound } from "next/navigation";
 import { EventCard } from "@/components/EventCard";
+import { Pagination } from "@/components/Pagination";
 import { getAllUpcomingEvents } from "@/lib/api";
+import { paginate } from "@/lib/pagination";
 import { noIndexFollowRobots, pageSeoMetadata } from "@/lib/seo";
 import { slugifySegment, sourceHref } from "@/lib/tournament";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+
+const EVENTS_PER_PAGE = 30;
+const pageQuery = (page) => (page > 1 ? `?page=${page}` : "");
 
 const labelFromSlug = (value) =>
   String(value || "source")
@@ -22,7 +27,7 @@ async function loadSourceEvents(sourceSlug) {
   };
 }
 
-export async function generateMetadata({ params }) {
+export async function generateMetadata({ params, searchParams }) {
   const { locale, source } = await params;
   if (!isLocale(locale)) notFound();
 
@@ -31,7 +36,8 @@ export async function generateMetadata({ params }) {
   if (!error && events.length === 0) notFound();
 
   const label = events[0]?.source?.name || labelFromSlug(source);
-  const path = sourceHref(label);
+  const { meta } = paginate(events, (await searchParams)?.page, EVENTS_PER_PAGE);
+  const path = sourceHref(label) + pageQuery(meta.page);
 
   const metadata = pageSeoMetadata({
     locale,
@@ -43,7 +49,7 @@ export async function generateMetadata({ params }) {
   return metadata;
 }
 
-export default async function SourceEventsPage({ params }) {
+export default async function SourceEventsPage({ params, searchParams }) {
   const { locale, source } = await params;
   if (!isLocale(locale)) notFound();
 
@@ -52,6 +58,8 @@ export default async function SourceEventsPage({ params }) {
   if (!error && events.length === 0) notFound();
 
   const label = events[0]?.source?.name || labelFromSlug(source);
+  const { items, meta } = paginate(events, (await searchParams)?.page, EVENTS_PER_PAGE);
+  const hrefFor = (page) => `/${locale}${sourceHref(label)}${pageQuery(page)}`;
 
   return (
     <main className="page">
@@ -65,11 +73,15 @@ export default async function SourceEventsPage({ params }) {
       {error ? <div className="state state-warning">{copy.events.apiError}</div> : null}
       {!error && events.length === 0 ? <div className="state">{copy.events.empty}</div> : null}
       {events.length ? (
-        <section className="event-grid" aria-label={copy.events.results}>
-          {events.map((event) => (
-            <EventCard copy={copy} event={event} key={event._id} locale={locale} />
-          ))}
-        </section>
+        <>
+          <Pagination copy={copy.events} hrefFor={hrefFor} meta={meta} />
+          <section className="event-grid" aria-label={copy.events.results}>
+            {items.map((event) => (
+              <EventCard copy={copy} event={event} key={event._id} locale={locale} />
+            ))}
+          </section>
+          <Pagination copy={copy.events} hrefFor={hrefFor} meta={meta} />
+        </>
       ) : null}
     </main>
   );

@@ -1,11 +1,16 @@
 import { notFound } from "next/navigation";
 import { EventCard } from "@/components/EventCard";
+import { Pagination } from "@/components/Pagination";
 import { getAllUpcomingEvents } from "@/lib/api";
 import { inCountry } from "@/lib/country-names";
+import { paginate } from "@/lib/pagination";
 import { noIndexFollowRobots, pageSeoMetadata } from "@/lib/seo";
 import { countryHref, slugifySegment } from "@/lib/tournament";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+
+const EVENTS_PER_PAGE = 30;
+const pageQuery = (page) => (page > 1 ? `?page=${page}` : "");
 
 const titleCase = (value) =>
   String(value || "global")
@@ -23,7 +28,7 @@ async function loadCountryEvents(countrySlug) {
   };
 }
 
-export async function generateMetadata({ params }) {
+export async function generateMetadata({ params, searchParams }) {
   const { country, locale } = await params;
   if (!isLocale(locale)) notFound();
 
@@ -33,7 +38,8 @@ export async function generateMetadata({ params }) {
 
   const label = events[0]?.country || titleCase(country);
   const heading = `${copy.events.countryTitle} ${inCountry(label, locale)}`;
-  const path = countryHref(label);
+  const { meta } = paginate(events, (await searchParams)?.page, EVENTS_PER_PAGE);
+  const path = countryHref(label) + pageQuery(meta.page);
 
   const metadata = pageSeoMetadata({
     locale,
@@ -45,7 +51,7 @@ export async function generateMetadata({ params }) {
   return metadata;
 }
 
-export default async function CountryEventsPage({ params }) {
+export default async function CountryEventsPage({ params, searchParams }) {
   const { country, locale } = await params;
   if (!isLocale(locale)) notFound();
 
@@ -53,6 +59,8 @@ export default async function CountryEventsPage({ params }) {
   const { data: events, error } = await loadCountryEvents(country);
   if (!error && events.length === 0) notFound();
   const place = inCountry(events[0]?.country || titleCase(country), locale);
+  const { items, meta } = paginate(events, (await searchParams)?.page, EVENTS_PER_PAGE);
+  const hrefFor = (page) => `/${locale}${countryHref(events[0]?.country || titleCase(country))}${pageQuery(page)}`;
 
   return (
     <main className="page">
@@ -66,11 +74,15 @@ export default async function CountryEventsPage({ params }) {
       {error ? <div className="state state-warning">{copy.events.apiError}</div> : null}
       {!error && events.length === 0 ? <div className="state">{copy.events.empty}</div> : null}
       {events.length ? (
-        <section className="event-grid" aria-label={copy.events.results}>
-          {events.map((event) => (
-            <EventCard copy={copy} event={event} key={event._id} locale={locale} />
-          ))}
-        </section>
+        <>
+          <Pagination copy={copy.events} hrefFor={hrefFor} meta={meta} />
+          <section className="event-grid" aria-label={copy.events.results}>
+            {items.map((event) => (
+              <EventCard copy={copy} event={event} key={event._id} locale={locale} />
+            ))}
+          </section>
+          <Pagination copy={copy.events} hrefFor={hrefFor} meta={meta} />
+        </>
       ) : null}
     </main>
   );

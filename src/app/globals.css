@@ -4236,6 +4236,7 @@ textarea:focus {
 
 .maps-hero {
   display: grid;
+  margin-bottom: 1rem;
   max-width: 820px;
   gap: 0.48rem;
 }
