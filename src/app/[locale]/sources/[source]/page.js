@@ -37,7 +37,7 @@ export async function generateMetadata({ params }) {
     locale,
     path,
     title: `${copy.events.sourceTitle} ${label}`,
-    description: `${copy.events.description} ${label}.`,
+    description: `${copy.events.sourceTitle} ${label}: ${copy.events.listingFacts}`,
   });
   if (!error && events.length < 5) metadata.robots = noIndexFollowRobots;
   return metadata;

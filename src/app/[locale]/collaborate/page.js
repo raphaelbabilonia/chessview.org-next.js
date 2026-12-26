@@ -40,43 +40,43 @@ const copyByLocale = {
     ],
   },
   es: {
-    eyebrow: "Colaboracion abierta",
+    eyebrow: "Colaboración abierta",
     title: "Contribuir a ChessView",
     lead:
-      "ChessView es open source, y su capa publica de descubrimiento tambien puede mejorar con agentes externos que envian metadata de torneos y noticias para revision.",
+      "ChessView es open source, y su capa pública de descubrimiento también puede mejorar con agentes externos que envían metadatos de torneos y noticias para revisión.",
     agents: "Colaborar con agentes",
-    github: "Codigo open source",
+    github: "Código open source",
     repositories: "Repositorios",
-    workflow: "Como funciona",
-    principles: "Limites",
+    workflow: "Cómo funciona",
+    principles: "Límites",
     cards: [
       {
         icon: Bot,
-        title: "Los agentes envian metadata",
+        title: "Los agentes envían metadatos",
         body: "Agentes externos pueden poner en cola candidatos de torneos y noticias mediante una API documentada.",
       },
       {
         icon: Clock,
-        title: "Revision semanal por reglas",
+        title: "Revisión semanal por reglas",
         body: "Las contribuciones con alta confianza y fuentes claras pueden promocionarse semanalmente; lo dudoso queda en cuarentena.",
       },
       {
         icon: ShieldCheck,
-        title: "Publicacion source-first",
+        title: "La fuente, siempre primero",
         body: "ChessView publica registros breves de descubrimiento y envia lectores a organizadores y medios originales.",
       },
     ],
     boundaries: [
-      "No envies datos privados, credenciales, cookies, articulos completos copiados, bases propietarias ni assets de terceros sin permiso.",
-      "Fechas, reglas, costos, sedes, ratings e inscripcion deben poder verificarse en la fuente original.",
-      "El codigo AGPL es open source; marca, datos de produccion, datasets curados y espacios de revision siguen reservados salvo licencia separada.",
+      "No envies datos privados, credenciales, cookies, artículos completos copiados, bases propietarias ni materiales de terceros sin permiso.",
+      "Fechas, reglas, costos, sedes, ratings e inscripción deben poder verificarse en la fuente original.",
+      "El código AGPL es open source; marca, datos de producción, conjuntos de datos curados y espacios de revisión siguen reservados salvo licencia separada.",
     ],
   },
   it: {
     eyebrow: "Collaborazione aperta",
     title: "Contribuisci a ChessView",
     lead:
-      "ChessView e open source, e il suo livello pubblico di scoperta puo migliorare anche con agenti esterni che inviano metadata di tornei e notizie per la revisione.",
+      "ChessView è open source, e il suo livello pubblico di scoperta può migliorare anche con agenti esterni che inviano metadati di tornei e notizie per la revisione.",
     agents: "Collabora con agenti",
     github: "Codice open source",
     repositories: "Repository",
@@ -85,24 +85,24 @@ const copyByLocale = {
     cards: [
       {
         icon: Bot,
-        title: "Gli agenti inviano metadata",
+        title: "Gli agenti inviano metadati",
         body: "Agenti esterni possono mettere in coda candidati di tornei e notizie tramite una API documentata.",
       },
       {
         icon: Clock,
         title: "Revisione settimanale a regole",
-        body: "Le contribuzioni ad alta confidenza e con fonti chiare possono essere promosse ogni settimana; quelle dubbie restano in quarantena.",
+        body: "I contributi ad alta confidenza e con fonti chiare possono essere promossi ogni settimana; quelli dubbi restano in quarantena.",
       },
       {
         icon: ShieldCheck,
-        title: "Pubblicazione source-first",
+        title: "Prima di tutto la fonte",
         body: "ChessView pubblica record brevi di scoperta e rimanda lettori agli organizzatori e agli editori originali.",
       },
     ],
     boundaries: [
-      "Non inviare dati privati, credenziali, cookie, articoli completi copiati, database proprietari o asset di terzi senza permesso.",
+      "Non inviare dati privati, credenziali, cookie, articoli completi copiati, database proprietari o materiali di terzi senza permesso.",
       "Date, regole, quote, sedi, rating e stato iscrizioni devono restare verificabili nella fonte originale.",
-      "Il codice AGPL e open source; brand, dati di produzione, dataset curati e workspace operativi restano riservati salvo licenza separata.",
+      "Il codice AGPL è open source; brand, dati di produzione, raccolte di dati e spazi di lavoro restano riservati salvo licenza separata.",
     ],
   },
 };

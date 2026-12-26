@@ -1,3 +1,7 @@
+import { formatCountryName } from "./country-names.js";
+
+export { formatCountryName };
+
 const dateLocales = {
   en: "en",
   es: "es",
@@ -9,29 +13,6 @@ const rangeSeparators = {
   es: "a",
   it: "al",
 };
-
-const countryLabels = {
-  China: {
-    it: "Cina",
-  },
-  Global: {
-    it: "Globale",
-  },
-  Poland: {
-    es: "Polonia",
-    it: "Polonia",
-  },
-  Spain: {
-    es: "Espa\u00f1a",
-    it: "Spagna",
-  },
-  "United States": {
-    es: "Estados Unidos",
-    it: "Stati Uniti",
-  },
-};
-
-export const formatCountryName = (country, locale = "en") => countryLabels[country]?.[locale] || country;
 
 const timeControlLabels = {
   blitz: {

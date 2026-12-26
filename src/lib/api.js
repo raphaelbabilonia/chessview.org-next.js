@@ -1,3 +1,5 @@
+import { withCleanTitle } from "./event-title.js";
+
 const DEFAULT_API_BASE_URL = "http://127.0.0.1:5000/api";
 
 const trimTrailingSlash = (value) => String(value || "").replace(/\/+$/, "");
@@ -64,19 +66,24 @@ export async function apiFetch(path, { searchParams, revalidate = 120, fallback 
   }
 }
 
-export const getEvents = (filters = {}) =>
-  apiFetch("/events", {
+const withCleanTitles = (result) => ({
+  ...result,
+  data: Array.isArray(result.data) ? result.data.map(withCleanTitle) : withCleanTitle(result.data),
+});
+
+export const getEvents = async (filters = {}) =>
+  withCleanTitles(await apiFetch("/events", {
     searchParams: filters,
     revalidate: 120,
     fallback: [],
-  });
+  }));
 
-export const getEventCatalog = (filters = {}) =>
-  apiFetch("/events/catalog", {
+export const getEventCatalog = async (filters = {}) =>
+  withCleanTitles(await apiFetch("/events/catalog", {
     searchParams: filters,
     revalidate: 300,
     fallback: [],
-  });
+  }));
 
 export const getEventFacets = (filters = {}) =>
   apiFetch("/events/facets", {
@@ -148,11 +155,11 @@ export const getAllUpcomingEvents = (filters = {}, options) =>
   );
 
 // Not cached: Next keeps a stale entry when revalidation returns 404, so a removed event would stay online.
-export const getEvent = (id) =>
-  apiFetch(`/events/${encodeURIComponent(id)}`, {
+export const getEvent = async (id) =>
+  withCleanTitles(await apiFetch(`/events/${encodeURIComponent(id)}`, {
     revalidate: 0,
     fallback: null,
-  });
+  }));
 
 export const backendAssetUrl = (value = "") => {
   if (!value) return "";

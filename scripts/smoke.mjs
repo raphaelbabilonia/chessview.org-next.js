@@ -180,7 +180,7 @@ await check("maps entry route redirects by cookie", async () => {
 await check("news bridge page renders source-first cards", async () => {
   const { response, text } = await getText("/en/news");
   assert(response.status === 200, `/en/news returned ${response.status}`);
-  assert(text.includes("A source-first chess news bridge"), "News page title missing");
+  assert(text.includes("Chess news, straight from the source"), "News page title missing");
   assert(text.includes("ChessBase"), "News page did not include ChessBase source");
   assert(text.includes("Original site"), "News page did not include source CTA");
 });

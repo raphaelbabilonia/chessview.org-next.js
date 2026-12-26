@@ -16,6 +16,12 @@ const eventStatusUrl = (status) =>
     cancelled: "https://schema.org/EventCancelled",
   })[status] || "https://schema.org/EventScheduled";
 
+const attendanceModeUrl = (metadata) =>
+  ({
+    online: "https://schema.org/OnlineEventAttendanceMode",
+    hybrid: "https://schema.org/MixedEventAttendanceMode",
+  })[metadata.classification?.playMode] || "https://schema.org/OfflineEventAttendanceMode";
+
 const eventPath = (event) => `/events/${event.slug || event._id}`;
 
 const documentHref = (document) => backendAssetUrl(document.localUrl || document.url);
@@ -278,7 +284,7 @@ export default async function EventDetailPage({ params }) {
     startDate: event.startDate,
     endDate: event.endDate,
     eventStatus: eventStatusUrl(event.status),
-    eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+    eventAttendanceMode: attendanceModeUrl(metadata),
     location: {
       "@type": "Place",
       name: event.venueName || event.city,
@@ -286,6 +292,7 @@ export default async function EventDetailPage({ params }) {
         "@type": "PostalAddress",
         streetAddress: event.address || undefined,
         addressLocality: event.city,
+        addressCountry: event.country || undefined,
       },
     },
     organizer: organizerName

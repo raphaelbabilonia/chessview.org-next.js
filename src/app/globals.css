@@ -2654,6 +2654,11 @@ textarea:focus {
   grid-template-columns: minmax(0, 1fr);
 }
 
+.collaboration-hero > div:first-child {
+  display: grid;
+  gap: 0.6rem;
+}
+
 .collaboration-hero .button-row {
   align-self: end;
 }

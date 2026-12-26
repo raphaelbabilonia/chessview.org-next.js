@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import { EventCard } from "@/components/EventCard";
 import { getAllUpcomingEvents } from "@/lib/api";
-import { formatCountryName } from "@/lib/format";
+import { inCountry } from "@/lib/country-names";
 import { noIndexFollowRobots, pageSeoMetadata } from "@/lib/seo";
 import { countryHref, slugifySegment } from "@/lib/tournament";
 import { isLocale } from "@/i18n/config";
@@ -32,14 +32,14 @@ export async function generateMetadata({ params }) {
   if (!error && events.length === 0) notFound();
 
   const label = events[0]?.country || titleCase(country);
-  const displayLabel = formatCountryName(label, locale);
+  const heading = `${copy.events.countryTitle} ${inCountry(label, locale)}`;
   const path = countryHref(label);
 
   const metadata = pageSeoMetadata({
     locale,
     path,
-    title: `${copy.events.countryTitle} ${displayLabel}`,
-    description: `${copy.events.description} ${displayLabel}.`,
+    title: heading,
+    description: `${heading}: ${copy.events.listingFacts}`,
   });
   if (!error && events.length < 5) metadata.robots = noIndexFollowRobots;
   return metadata;
@@ -52,14 +52,14 @@ export default async function CountryEventsPage({ params }) {
   const copy = getDictionary(locale);
   const { data: events, error } = await loadCountryEvents(country);
   if (!error && events.length === 0) notFound();
-  const label = formatCountryName(events[0]?.country || titleCase(country), locale);
+  const place = inCountry(events[0]?.country || titleCase(country), locale);
 
   return (
     <main className="page">
       <section className="page-header">
         <p className="eyebrow">{copy.events.country}</p>
         <h1>
-          {copy.events.countryTitle} {label}
+          {copy.events.countryTitle} {place}
         </h1>
       </section>
 
