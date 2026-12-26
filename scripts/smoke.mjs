@@ -207,7 +207,9 @@ await check("maps pages render the three-dimensional service", async () => {
     const { response, text } = await getText(`/${locale}/maps`);
     assert(response.status === 200, `/${locale}/maps returned ${response.status}`);
     assert(htmlIncludesText(text, title), `/${locale}/maps did not include title`);
-    assert(text.includes(`/${locale}/events/${firstEvent.slug}`), `/${locale}/maps did not include first event link`);
+    // The page carries the address of its events once and their names apart (src/lib/map-events.js).
+    assert(text.includes(`/${locale}/events/`), `/${locale}/maps did not include the event address`);
+    assert(text.includes(`\\"${firstEvent.slug}\\"`), `/${locale}/maps did not include first event link`);
     assert(!text.includes("maps-country-row"), `/${locale}/maps rendered the retired country list`);
     assert(text.includes("coverage-filter-toggle"), `/${locale}/maps did not include map filter controls`);
     assert(text.includes("coverage-globe-loading"), `/${locale}/maps did not include the 3D globe loader`);

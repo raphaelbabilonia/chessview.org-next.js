@@ -647,37 +647,37 @@ img {
 }
 
 .country-coverage-event-dot {
+  fill: none;
   opacity: 0.9;
-}
-
-.country-coverage-event-dot.is-country-level {
-  opacity: 0.52;
+  stroke-linecap: round;
 }
 
 .country-coverage-event-halo {
-  fill: rgba(186, 155, 74, 0.2);
+  stroke: rgba(186, 155, 74, 0.2);
+}
+
+.country-coverage-event-ring {
+  stroke: rgba(253, 252, 253, 0.86);
 }
 
 .country-coverage-event-core {
-  fill: var(--accent);
-  stroke: rgba(253, 252, 253, 0.86);
-  stroke-width: 0.9;
+  stroke: var(--accent);
 }
 
 .country-coverage-event-dot.is-classical .country-coverage-event-core {
-  fill: #2f80ed;
+  stroke: #2f80ed;
 }
 
 .country-coverage-event-dot.is-rapid .country-coverage-event-core {
-  fill: #20b26b;
+  stroke: #20b26b;
 }
 
 .country-coverage-event-dot.is-blitz .country-coverage-event-core {
-  fill: #ffb02e;
+  stroke: #ffb02e;
 }
 
 .country-coverage-event-dot.is-other .country-coverage-event-core {
-  fill: #d977d8;
+  stroke: #d977d8;
 }
 
 .country-coverage-data {

@@ -1,0 +1,55 @@
+const termsCopy = {
+  en: {
+    eyebrow: "Legal",
+    title: "Terms of Service",
+    updated: "Last updated",
+    description: "Terms for the official ChessView hosted service.",
+    intro: "These terms apply to the official ChessView hosted service.",
+    sections: [
+      ["Open source code", "The ChessView source code is licensed separately under AGPL-3.0-only. These terms govern the official hosted ChessView website, APIs, accounts, public data surfaces, and commercial features."],
+      ["Accounts and submitted content", "Users and organizers are responsible for their account activity and for having the rights needed to submit events, registrations, player information, links, documents, images, and other content."],
+      ["Public agent submissions", "External agents may submit source-first tournament and news metadata to a public queue. Submissions can be stored, reviewed, transformed, quarantined, rejected, or published later, but they do not publish immediately."],
+      ["Data restrictions", "Unless ChessView gives written permission, you may not scrape, crawl, harvest, bulk export, mirror, resell, redistribute, train models on, or build a competing database from ChessView data."],
+      ["Brand restrictions", "The ChessView name, logo, domain, and brand assets are reserved. Forks and competing services must use their own name and brand assets unless written permission is granted."],
+      ["AI and recommendations", "AI-assisted search, recommendations, analytics, or tournament suggestions are informational tools. Always verify dates, rules, fees, eligibility, ratings, registration status, and venue details with the original organizer or source."],
+      ["Third-party sources", "ChessView may link to third-party organizers, federations, publishers, platforms, and documents. Third-party content remains controlled by its own owners and terms."],
+      ["No warranty", "The service is provided as is and as available, to the maximum extent permitted by law. Public event data can be incomplete, outdated, or corrected later."],
+    ],
+  },
+  es: {
+    eyebrow: "Legal",
+    title: "Términos del servicio",
+    updated: "Última actualización",
+    description: "Términos del servicio oficial alojado de ChessView.",
+    intro: "Estos términos se aplican al servicio oficial alojado de ChessView.",
+    sections: [
+      ["Código abierto", "El código fuente de ChessView tiene su propia licencia, AGPL-3.0-only. Estos términos regulan el sitio web oficial de ChessView, sus API, las cuentas, los datos públicos y las funciones comerciales."],
+      ["Cuentas y contenido enviado", "Usuarios y organizadores son responsables de la actividad de su cuenta y de tener los derechos necesarios para enviar eventos, inscripciones, información de jugadores, enlaces, documentos, imágenes y otros contenidos."],
+      ["Envíos públicos de agentes", "Los agentes externos pueden enviar a una cola pública metadatos de torneos y noticias con su fuente. Los envíos pueden conservarse, revisarse, transformarse, ponerse en cuarentena, rechazarse o publicarse más tarde, pero no se publican de inmediato."],
+      ["Restricciones sobre los datos", "Salvo permiso escrito de ChessView, no se permite extraer, rastrear, recopilar, exportar en masa, replicar, revender o redistribuir los datos de ChessView, ni entrenar modelos o crear una base de datos competidora con ellos."],
+      ["Restricciones sobre la marca", "El nombre, el logotipo, el dominio y los elementos de marca de ChessView están reservados. Las versiones derivadas y los servicios competidores deben usar su propio nombre y su propia marca, salvo permiso escrito."],
+      ["IA y recomendaciones", "La búsqueda, las recomendaciones, las estadísticas y las sugerencias de torneos asistidas por IA son herramientas informativas. Comprueba siempre fechas, reglas, cuotas, requisitos, ratings, estado de la inscripción y sede con el organizador o la fuente original."],
+      ["Fuentes de terceros", "ChessView puede enlazar a organizadores, federaciones, medios, plataformas y documentos de terceros. Esos contenidos siguen bajo el control y los términos de sus titulares."],
+      ["Sin garantía", "El servicio se ofrece tal como es y según su disponibilidad, en la máxima medida permitida por la ley. Los datos públicos de los eventos pueden estar incompletos, desactualizados o corregirse más adelante."],
+    ],
+  },
+  it: {
+    eyebrow: "Note legali",
+    title: "Termini di servizio",
+    updated: "Ultimo aggiornamento",
+    description: "Termini del servizio ufficiale ChessView.",
+    intro: "Questi termini si applicano al servizio ufficiale ChessView.",
+    sections: [
+      ["Codice open source", "Il codice sorgente di ChessView ha una licenza propria, AGPL-3.0-only. Questi termini regolano il sito ufficiale ChessView, le API, gli account, i dati pubblici e le funzioni commerciali."],
+      ["Account e contenuti inviati", "Utenti e organizzatori sono responsabili dell’attività del proprio account e devono avere i diritti necessari per inviare eventi, iscrizioni, informazioni sui giocatori, link, documenti, immagini e altri contenuti."],
+      ["Invii pubblici degli agenti", "Gli agenti esterni possono inviare a una coda pubblica metadati di tornei e notizie con la loro fonte. Gli invii possono essere conservati, revisionati, trasformati, messi in quarantena, rifiutati o pubblicati in seguito, ma non vengono pubblicati subito."],
+      ["Limiti sull’uso dei dati", "Senza il permesso scritto di ChessView non è consentito estrarre, scansionare, raccogliere, esportare in blocco, replicare, rivendere o ridistribuire i dati di ChessView, né usarli per addestrare modelli o creare una banca dati concorrente."],
+      ["Limiti sull’uso del marchio", "Il nome, il logo, il dominio e gli elementi grafici di ChessView sono riservati. Le versioni derivate e i servizi concorrenti devono usare un nome e un marchio propri, salvo permesso scritto."],
+      ["IA e suggerimenti", "La ricerca, i suggerimenti, le statistiche e le proposte di tornei assistite dall’IA sono strumenti informativi. Verifica sempre date, regole, quote, requisiti, rating, stato delle iscrizioni e sede con l’organizzatore o la fonte originale."],
+      ["Fonti di terzi", "ChessView può rimandare a organizzatori, federazioni, editori, piattaforme e documenti di terzi. Quei contenuti restano sotto il controllo e i termini dei rispettivi titolari."],
+      ["Nessuna garanzia", "Il servizio è fornito così com’è e secondo disponibilità, nella misura massima consentita dalla legge. I dati pubblici degli eventi possono essere incompleti, non aggiornati o corretti in seguito."],
+    ],
+  },
+};
+
+export const getTermsCopy = (locale) => termsCopy[locale] || termsCopy.en;

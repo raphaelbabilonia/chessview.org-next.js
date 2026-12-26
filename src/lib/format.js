@@ -31,11 +31,6 @@ const timeControlLabels = {
     it: "Classico",
   },
   // Sources also send these; without a label the page showed the raw word ("mixed").
-  classical: {
-    en: "Classical",
-    es: "Cl\u00e1sico",
-    it: "Classico",
-  },
   mixed: {
     en: "Mixed time controls",
     es: "Ritmos mixtos",
@@ -48,8 +43,21 @@ const timeControlLabels = {
   },
 };
 
+// The Dutch calendar sends its own words.
+const timeControlAliases = {
+  classical: "standard",
+  normaalschaak: "standard",
+  rapidschaak: "rapid",
+  snelschaak: "blitz",
+};
+
+export const timeControlKey = (value) => {
+  const key = String(value || "").trim().toLowerCase();
+  return timeControlAliases[key] || key;
+};
+
 export const formatTimeControl = (value, locale = "en", fallback = "") => {
-  const key = String(value || "").toLowerCase();
+  const key = timeControlKey(value);
   if (!key) return fallback;
   return timeControlLabels[key]?.[locale] || value;
 };

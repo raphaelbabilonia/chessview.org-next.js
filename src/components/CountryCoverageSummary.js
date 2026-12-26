@@ -2,6 +2,22 @@ import { MapPinned } from "lucide-react";
 import Link from "next/link";
 import { CountryFlag } from "@/components/CountryFlag";
 
+// Drawn as round line caps: one shape for all the tournaments of a type, where
+// separate circles made a third of the home page.
+const DOT_LAYERS = [
+  ["halo", 7.8],
+  ["ring", 5.4],
+  ["core", 3.6],
+];
+
+const markerPathsByType = (markers) => {
+  const paths = new Map();
+  for (const { marker, tournamentType } of markers) {
+    paths.set(tournamentType, `${paths.get(tournamentType) || ""}M${marker.x} ${marker.y}h0`);
+  }
+  return [...paths];
+};
+
 export function CountryCoverageSummary({ copy, coverage, locale }) {
   const coverageCopy = copy.home.coverage;
   const stats = coverage?.topCountries || [];
@@ -26,21 +42,13 @@ export function CountryCoverageSummary({ copy, coverage, locale }) {
           <path className="country-coverage-graticule" d={coverage.mapPaths.graticule} />
           <path className="country-coverage-land" d={coverage.mapPaths.land} />
           <path className="country-coverage-shimmer" d="M104 410H856" />
-          {markers.map((event, index) => {
-            const radius = Math.max(event.marker.radius, 2.25);
-
-            return (
-              <g
-                className={`country-coverage-event-dot is-${event.tournamentType}${event.markerSource === "country" ? " is-country-level" : ""}`}
-                key={`${event._id}-${index}`}
-                style={{ "--marker-order": index % 48 }}
-                transform={`translate(${event.marker.x} ${event.marker.y})`}
-              >
-                <circle className="country-coverage-event-halo" r={radius + 1.65} />
-                <circle className="country-coverage-event-core" r={radius} />
-              </g>
-            );
-          })}
+          {markerPathsByType(markers).map(([type, path]) => (
+            <g className={`country-coverage-event-dot is-${type}`} key={type}>
+              {DOT_LAYERS.map(([layer, width]) => (
+                <path className={`country-coverage-event-${layer}`} d={path} key={layer} strokeWidth={width} />
+              ))}
+            </g>
+          ))}
         </svg>
       </div>
       <div className="country-coverage-data">

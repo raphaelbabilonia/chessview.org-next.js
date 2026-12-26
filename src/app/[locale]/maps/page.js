@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { MapsExplorer } from "@/components/MapsExplorer";
 import { getUpcomingEventCatalog } from "@/lib/api";
 import { buildMapCoverage } from "@/lib/coverage";
+import { packMapEvents } from "@/lib/map-events";
 import { pageSeoMetadata } from "@/lib/seo";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -27,7 +28,8 @@ export default async function MapsPage({ params }) {
 
   const copy = getDictionary(locale);
   const { data: events, error } = await getUpcomingEventCatalog();
-  const coverage = buildMapCoverage(Array.isArray(events) ? events : [], locale);
+  const { events: mapEvents, ...mapCoverage } = buildMapCoverage(Array.isArray(events) ? events : [], locale);
+  const coverage = { ...mapCoverage, packedEvents: packMapEvents(mapEvents, `/${locale}/events/`) };
   const mapCopy = { coverage: copy.coverage };
 
   return (

@@ -1,5 +1,5 @@
-/* eslint-disable @next/next/no-img-element */
 import { ExternalLink } from "lucide-react";
+import { SourceImage } from "@/components/SourceImage";
 import { formatDate } from "@/lib/format";
 import { displayAuthor, hasRequiredNewsImage } from "@/lib/news";
 
@@ -49,7 +49,7 @@ export function NewsCard({ copy, item, locale }) {
         tabIndex={-1}
         target="_blank"
       >
-        <img alt="" loading="lazy" referrerPolicy="no-referrer" src={item.imageUrl} />
+        <SourceImage src={item.imageUrl} />
       </a>
       <div className="news-card-body">
         <div className="news-card-kicker">

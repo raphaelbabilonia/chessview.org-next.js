@@ -15,11 +15,13 @@ export const siteConfig = {
   ),
   repositories: [
     {
+      id: "website",
       name: "Public website",
       description: "Next.js public pages, SEO routes, maps, news, and agent-facing documentation.",
       url: "https://github.com/raphaelbabilonia/chessview.org-next.js",
     },
     {
+      id: "api",
       name: "Express API",
       description: "Tournament, news, tracking, private ingest, and public agent collaboration API.",
       url: "https://github.com/raphaelbabilonia/chessview.org-backend",

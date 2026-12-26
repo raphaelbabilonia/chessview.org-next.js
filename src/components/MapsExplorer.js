@@ -28,6 +28,7 @@ import {
   zoomControlStep,
 } from "@/lib/coverageGlobeGesture";
 import { eventDates, formatDateRange } from "@/lib/format";
+import { unpackMapEvents } from "@/lib/map-events";
 import { trackAnalyticsEvent } from "@/lib/tracking";
 
 const CoverageThreeGlobe = dynamic(() => import("@/components/CoverageThreeGlobe").then((mod) => mod.CoverageThreeGlobe), {
@@ -351,6 +352,10 @@ export function MapsExplorer({ copy, coverage, locale }) {
   const [globeErrorReason, setGlobeErrorReason] = useState("");
   const [globeInstance, setGlobeInstance] = useState(0);
 
+  const coverageEvents = useMemo(
+    () => unpackMapEvents(coverage.packedEvents, coverage.allCountries),
+    [coverage.allCountries, coverage.packedEvents],
+  );
   const normalizedQuery = useMemo(() => normalizeSearch(searchQuery), [searchQuery]);
   const activeTypeSet = useMemo(() => new Set(activeTypes), [activeTypes]);
   const dateRange = useMemo(() => rangeForPreset(datePreset, today, customStart, customEnd), [customEnd, customStart, datePreset, today]);
@@ -364,7 +369,7 @@ export function MapsExplorer({ copy, coverage, locale }) {
 
   const coverageCountries = useMemo(() => {
     const eventsByCountry = new Map();
-    for (const event of coverage.events || []) {
+    for (const event of coverageEvents) {
       if (!eventsByCountry.has(event.countryKey)) eventsByCountry.set(event.countryKey, []);
       eventsByCountry.get(event.countryKey).push(event);
     }
@@ -372,7 +377,7 @@ export function MapsExplorer({ copy, coverage, locale }) {
       ...country,
       events: eventsByCountry.get(country.countryKey) || [],
     }));
-  }, [coverage.allCountries, coverage.events]);
+  }, [coverage.allCountries, coverageEvents]);
 
   const filteredCountries = useMemo(
     () =>
@@ -392,11 +397,11 @@ export function MapsExplorer({ copy, coverage, locale }) {
   const selectedCountry = filteredCountryByKey.get(selectedCountryKey) || null;
   const filteredWorldEvents = useMemo(
     () =>
-      (coverage.events || [])
+      coverageEvents
         .filter(eventMatchesFilters)
         .map((event) => ({ ...event, country: filteredCountryByKey.get(event.countryKey) }))
         .filter((event) => event.country && event.globeCoordinates),
-    [coverage.events, eventMatchesFilters, filteredCountryByKey],
+    [coverageEvents, eventMatchesFilters, filteredCountryByKey],
   );
   const scopedWorldEvents = useMemo(() => {
     if (!selectedCountry) return filteredWorldEvents;
@@ -524,7 +529,7 @@ export function MapsExplorer({ copy, coverage, locale }) {
   const selectCountry = (country) => {
     setSelectedCountryKey(country.countryKey);
     clearMarkerDetails();
-    const coordinates = (coverage.events || [])
+    const coordinates = coverageEvents
       .filter((event) => event.countryKey === country.countryKey && eventMatchesFilters(event))
       .map((event) => event.globeCoordinates)
       .filter(Boolean);

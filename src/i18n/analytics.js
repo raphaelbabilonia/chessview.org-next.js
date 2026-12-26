@@ -177,7 +177,7 @@ const privacyCopy = {
     title: "Privacy and analytics policy",
     updated: "Last updated",
     intro:
-      "This policy describes the official ChessView hosted service. It is an implementation baseline and must be reviewed by a qualified lawyer before commercial launch, especially where EU/EEA data or information about minors is processed.",
+      "This policy describes the official ChessView hosted service.",
     sections: [
       ["Information ChessView may collect", "ChessView may process account, organizer, tournament, registration, public contribution, support, security, and service-operation information when those features are used."],
       ["Website analytics", "Unless a visitor has enabled Do Not Track or disabled analytics, ChessView uses PostHog Cloud EU to measure query-free page paths, safe campaign tags, coarse device and location information, curated interaction events, and anonymous survey choices. ChessView does not send names, email addresses, form values, search text, page text, or full outbound URLs."],
@@ -195,7 +195,7 @@ const privacyCopy = {
     title: "Política de privacidad y analítica",
     updated: "Última actualización",
     intro:
-      "Esta política describe el servicio oficial alojado de ChessView. Es una base de implementación y debe ser revisada por un profesional jurídico cualificado antes del lanzamiento comercial, especialmente cuando se traten datos de la UE/EEE o información de menores.",
+      "Esta política describe el servicio oficial alojado de ChessView.",
     sections: [
       ["Información que ChessView puede tratar", "ChessView puede tratar información de cuentas, organizadores, torneos, inscripciones, contribuciones públicas, soporte, seguridad y funcionamiento del servicio cuando se utilizan esas funciones."],
       ["Analítica web", "Salvo que el visitante haya activado Do Not Track o desactivado la analítica, ChessView usa PostHog Cloud EU para medir rutas sin consultas, etiquetas de campaña seguras, datos generales de dispositivo y ubicación, eventos de interacción seleccionados y respuestas anónimas a encuestas. ChessView no envía nombres, correos, valores de formularios, textos de búsqueda o de páginas ni URL externas completas."],
@@ -213,7 +213,7 @@ const privacyCopy = {
     title: "Informativa privacy e statistiche",
     updated: "Ultimo aggiornamento",
     intro:
-      "Questa informativa descrive il servizio ChessView ufficiale. È una base di implementazione e deve essere revisionata da un professionista legale qualificato prima del lancio commerciale, in particolare per dati UE/SEE o informazioni relative a minori.",
+      "Questa informativa descrive il servizio ChessView ufficiale.",
     sections: [
       ["Informazioni che ChessView può trattare", "ChessView può trattare informazioni su account, organizzatori, tornei, iscrizioni, contributi pubblici, assistenza, sicurezza e funzionamento del servizio quando vengono utilizzate queste funzioni."],
       ["Statistiche web", "A meno che il visitatore non abbia attivato Do Not Track o disattivato le statistiche, ChessView usa PostHog Cloud EU per misurare percorsi di pagina senza query, parametri di campagna sicuri, dati generali su dispositivo e posizione, eventi di interazione selezionati e risposte anonime ai sondaggi. ChessView non invia nomi, email, valori dei moduli, testo di ricerca o delle pagine, né URL esterni completi."],

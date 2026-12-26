@@ -1,7 +1,7 @@
-import { geoBounds, geoCentroid, geoContains, geoEqualEarth, geoGraticule10, geoPath } from "d3-geo";
+import { geoBounds, geoCentroid, geoContains, geoEqualEarth, geoGraticule, geoPath } from "d3-geo";
 import { feature } from "topojson-client";
 import worldAtlas from "world-atlas/countries-110m.json";
-import { formatCountryName } from "@/lib/format";
+import { formatCountryName, timeControlKey } from "@/lib/format";
 import { countryHref, localizedEventHref, slugifySegment } from "@/lib/tournament";
 import { tournamentMarkerCoordinates } from "@/lib/coverageCoordinateSafety";
 
@@ -307,10 +307,12 @@ const worldProjection = geoEqualEarth().fitExtent(
   ],
   { type: "Sphere" },
 );
-const worldPath = geoPath(worldProjection);
+// The map is at most 560 pixels wide: a tenth of a unit is already below what a
+// screen shows, and the outlines are written into every home page.
+const worldPath = geoPath(worldProjection).digits(1);
 
 export const coverageMapPaths = {
-  graticule: worldPath(geoGraticule10()),
+  graticule: worldPath(geoGraticule().precision(5)()),
   land: worldPath(landFeature),
   sphere: worldPath({ type: "Sphere" }),
 };
@@ -399,7 +401,14 @@ function coordinatesFromEvent(event) {
   return null;
 }
 
+const typeByTimeControl = { blitz: "blitz", rapid: "rapid", standard: "classical" };
+
 const classifyTournamentType = (event) => {
+  // What the source says about this tournament comes before its title, which may
+  // name the whole festival: "Classical, Rapid & Blitz".
+  const stated = typeByTimeControl[timeControlKey(event.timeControl)];
+  if (stated) return stated;
+
   const text = normalizeText(
     [
       event.timeControl,

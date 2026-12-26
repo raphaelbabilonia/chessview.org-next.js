@@ -51,6 +51,8 @@ const LAND_BOUNDARY_OPACITY = 0.52;
 const COARSE_MARKER_HIT_RADIUS_PX = 22;
 const FINE_MARKER_HIT_RADIUS_PX = 8;
 const HIT_TARGET_UPDATE_INTERVAL_MS = 1000 / 15;
+const SETTLE_MS = 1000;
+const STILL_RENDER_INTERVAL_MS = 250;
 const MOMENTUM_STALE_AFTER_MS = 90;
 const MOMENTUM_STOP_RADIANS_PER_SECOND = 0.01;
 const PERFORMANCE_PROBE_ENABLED = process.env.NEXT_PUBLIC_COVERAGE_MAP_PERFORMANCE_PROBE !== "false";
@@ -564,6 +566,8 @@ export function CoverageThreeGlobe({
       hitTargetsDirty: true,
       lastFrameTime: 0,
       lastHitTargetUpdate: 0,
+      lastMovement: 0,
+      lastRender: 0,
       mode: "idle",
       momentumPitch: 0,
       momentumYaw: 0,
@@ -684,6 +688,7 @@ export function CoverageThreeGlobe({
       const width = Math.max(1, bounds.width);
       const height = Math.max(1, bounds.height);
       renderer.setSize(width, height, false);
+      interaction.lastRender = 0; // resizing empties the picture
       camera.aspect = width / height;
       camera.updateProjectionMatrix();
       interaction.hitTargetsDirty = true;
@@ -889,6 +894,8 @@ export function CoverageThreeGlobe({
       performanceProbe.reported = true;
     };
 
+    let inSight = true;
+
     const animate = (time) => {
       const state = sceneRef.current;
       state.frame = window.requestAnimationFrame(animate);
@@ -925,6 +932,15 @@ export function CoverageThreeGlobe({
         isAutoRotating;
       const zoomMoving = Math.abs(targetDistance - camera.position.z) > 0.001;
       if (rotationMoving || zoomMoving) interaction.hitTargetsDirty = true;
+
+      // A still globe is redrawn a few times a second, enough for a marker, a
+      // filter or a border that changes; one scrolled out of sight, never. It
+      // used to redraw the same picture sixty times a second.
+      const moving = rotationMoving || zoomMoving || activePointers.size > 0;
+      if (moving) interaction.lastMovement = time;
+      const settled = time - interaction.lastMovement > SETTLE_MS;
+      if (!inSight || (settled && time - interaction.lastRender < STILL_RENDER_INTERVAL_MS)) return;
+      interaction.lastRender = time;
 
       updateMarkerMeshes();
       updateAdminBoundaries();
@@ -982,6 +998,7 @@ export function CoverageThreeGlobe({
     };
 
     const onPointerMove = (event) => {
+      interaction.lastRender = 0; // the marker under the pointer grows at once
       if (activePointers.has(event.pointerId)) {
         activePointers.set(event.pointerId, eventPoint(event));
       }
@@ -1230,6 +1247,12 @@ export function CoverageThreeGlobe({
     resizeObserver.observe(container);
     resize();
 
+    const sightObserver = new IntersectionObserver((entries) => {
+      inSight = entries[entries.length - 1].isIntersecting;
+      interaction.lastRender = 0;
+    });
+    sightObserver.observe(container);
+
     sceneRef.current = {
       adminBoundaryGroup,
       adminBoundaryLine: null,
@@ -1264,6 +1287,7 @@ export function CoverageThreeGlobe({
       const state = sceneRef.current;
       if (state?.frame) window.cancelAnimationFrame(state.frame);
       resizeObserver.disconnect();
+      sightObserver.disconnect();
       renderer.domElement.removeEventListener("pointerdown", onPointerDown);
       renderer.domElement.removeEventListener("pointermove", onPointerMove);
       renderer.domElement.removeEventListener("pointerup", onPointerUp);

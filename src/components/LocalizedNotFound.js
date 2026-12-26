@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useEffect } from "react";
 
 const copyByLocale = {
   en: {
@@ -31,6 +32,11 @@ export function LocalizedNotFound() {
   const segment = usePathname()?.split("/")[1];
   const locale = copyByLocale[segment] ? segment : "en";
   const copy = copyByLocale[locale];
+
+  // A not-found page has no metadata of its own in the visitor's language.
+  useEffect(() => {
+    document.title = `${copy.title} | ChessView`;
+  }, [copy.title]);
 
   return (
     <main className="page">

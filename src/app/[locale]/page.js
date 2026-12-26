@@ -1,10 +1,10 @@
-/* eslint-disable @next/next/no-img-element */
 import { ArrowRight, CalendarSearch, ExternalLink, Newspaper } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CountryCoverageSummary } from "@/components/CountryCoverageSummary";
 import { EventCard } from "@/components/EventCard";
 import { JsonLd } from "@/components/JsonLd";
+import { SourceImage } from "@/components/SourceImage";
 import { getUpcomingEventCatalog, getUpcomingEvents } from "@/lib/api";
 import { buildCountryCoverage } from "@/lib/coverage";
 import { getFeaturedNews, hasRequiredNewsImage } from "@/lib/news";
@@ -40,7 +40,7 @@ function CompactNewsCard({ copy, item, locale }) {
         tabIndex={-1}
         target="_blank"
       >
-        <img alt="" loading="lazy" referrerPolicy="no-referrer" src={item.imageUrl} />
+        <SourceImage src={item.imageUrl} />
       </a>
       <div className="compact-news-body">
         <div className="compact-news-meta">

@@ -16,6 +16,11 @@ const copyByLocale = {
     agentsLabel: "Agents",
     policyLabel: "Policy",
     repositories: "Repositories",
+    repositoryNames: { website: "Public website", api: "Express API" },
+    repositoryDescriptions: {
+      website: "Next.js public pages, SEO routes, maps, news, and agent-facing documentation.",
+      api: "Tournament, news, tracking, private ingest, and public agent collaboration API.",
+    },
     workflow: "How agent collaboration works",
     principles: "Boundaries",
     cards: [
@@ -51,6 +56,11 @@ const copyByLocale = {
     agentsLabel: "Agentes",
     policyLabel: "Reglas",
     repositories: "Repositorios",
+    repositoryNames: { website: "Sitio público", api: "API Express" },
+    repositoryDescriptions: {
+      website: "Páginas públicas en Next.js, rutas SEO, mapas, noticias y documentación para agentes.",
+      api: "API de torneos, noticias, estadísticas, importación privada y colaboración pública de agentes.",
+    },
     workflow: "Cómo funciona",
     principles: "Límites",
     cards: [
@@ -67,11 +77,11 @@ const copyByLocale = {
       {
         icon: ShieldCheck,
         title: "La fuente, siempre primero",
-        body: "ChessView publica registros breves de descubrimiento y envia lectores a organizadores y medios originales.",
+        body: "ChessView publica registros breves de descubrimiento y envía lectores a organizadores y medios originales.",
       },
     ],
     boundaries: [
-      "No envies datos privados, credenciales, cookies, artículos completos copiados, bases propietarias ni materiales de terceros sin permiso.",
+      "No envíes datos privados, credenciales, cookies, artículos completos copiados, bases propietarias ni materiales de terceros sin permiso.",
       "Fechas, reglas, costos, sedes, ratings e inscripción deben poder verificarse en la fuente original.",
       "El código AGPL es open source; marca, datos de producción, conjuntos de datos curados y espacios de revisión siguen reservados salvo licencia separada.",
     ],
@@ -86,6 +96,11 @@ const copyByLocale = {
     agentsLabel: "Agenti",
     policyLabel: "Regole",
     repositories: "Repository",
+    repositoryNames: { website: "Sito pubblico", api: "API Express" },
+    repositoryDescriptions: {
+      website: "Pagine pubbliche in Next.js, percorsi SEO, mappe, notizie e documentazione per gli agenti.",
+      api: "API per tornei, notizie, statistiche, importazione privata e collaborazione pubblica degli agenti.",
+    },
     workflow: "Come funziona",
     principles: "Confini",
     cards: [
@@ -211,9 +226,9 @@ export default async function CollaboratePage({ params }) {
             >
               <span>
                 <GitPullRequest size={18} aria-hidden="true" />
-                {repository.name}
+                {copy.repositoryNames[repository.id]}
               </span>
-              <p>{repository.description}</p>
+              <p>{copy.repositoryDescriptions[repository.id]}</p>
               <strong>
                 GitHub
                 <ExternalLink size={15} aria-hidden="true" />
