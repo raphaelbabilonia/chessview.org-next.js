@@ -2,7 +2,7 @@ import { Clock, Database, ExternalLink, FileText, MapPin } from "lucide-react";
 import { notFound, redirect } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
 import { backendAssetUrl, getEvent } from "@/lib/api";
-import { displaySourceName } from "@/lib/event-title";
+import { eventSourceCredit } from "@/lib/event-title";
 import { compactDescription, eventDates, eventSummary, formatCardDateRange, formatCountryName, formatDateRange, formatTimeControl } from "@/lib/format";
 import { pageSeoMetadata } from "@/lib/seo";
 import { metadataForPublicDisplay, organizerNameForPublicDisplay } from "@/lib/public-event";
@@ -268,7 +268,7 @@ export default async function EventDetailPage({ params }) {
   const timeControl = formatTimeControl(event.timeControl, locale, copy.event.timeControlTba);
   const sectionNames = uniqueValues((event.sections || []).map((section) => section.name)).join(", ");
   const primaryLink = originalSiteLink(event, copy);
-  const sourceName = displaySourceName(event.source?.name) || copy.event.tba;
+  const sourceName = eventSourceCredit(event) || copy.event.tba;
   const announcementDocument = announcementDocumentFor(event, copy);
   const announcementHref = announcementDocument ? documentHref(announcementDocument) : "";
   const metadata = metadataForPublicDisplay(event.metadata);

@@ -1,6 +1,41 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
+import { eventSourceCredit } from "../../src/lib/event-title.js";
 import { eventSummary, formatTimeControl } from "../../src/lib/format.js";
+
+describe("event source credit", () => {
+  const label = "PatternChess Events";
+  const source = { name: "Fixture Federation" };
+  const url = "https://events.patternchess.com/events/99999900001";
+  const link = { label, url };
+
+  it("keeps the original source and credits the calendar once after a merge", () => {
+    const event = { source, externalLinks: [null, link, { ...link, url: url + "1" }] };
+    assert.equal(eventSourceCredit(event), "Fixture Federation · PatternChess Events");
+    assert.equal(eventSourceCredit({ source: { name: label }, externalLinks: [link] }), label);
+    assert.equal(eventSourceCredit({ source: { name: label + " API" }, externalLinks: [link] }), label);
+    assert.equal(eventSourceCredit({ externalLinks: [link] }), label);
+    for (const type of ["source", "external"]) {
+      assert.equal(eventSourceCredit({ source, externalLinks: [{ ...link, type }] }), "Fixture Federation · PatternChess Events");
+    }
+  });
+
+  it("does not promote unrelated links or untrusted labels to credits", () => {
+    const externalLinks = [
+      { label: "Unreviewed", url },
+      { ...link, type: "registration" },
+      { label, url: null },
+      { label, url: [url] },
+      ...["http://events.patternchess.com/events/1", "https://events.patternchess.com.example.org/events/1",
+        "https://events.patternchess.com/events/0", url + "?x", url + "#info", url + "/extra",
+        url + "a", url + "\n", url + "123456"].map((url) => ({ label, url })),
+    ];
+    assert.equal(eventSourceCredit({ source, externalLinks }), source.name);
+    assert.equal(eventSourceCredit({ source, externalLinks: link }), source.name);
+    assert.equal(eventSourceCredit({ source: { name: "Vesus API" } }), "Vesus");
+    assert.equal(eventSourceCredit(null), "");
+  });
+});
 
 // JsonLd.js is JSX, so test its escaping rule from the source text.
 const jsonLdSource = (await import("node:fs")).readFileSync(new URL("../../src/components/JsonLd.js", import.meta.url), "utf8");

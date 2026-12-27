@@ -1,7 +1,7 @@
 import { Clock, ExternalLink, MapPin } from "lucide-react";
 import Link from "next/link";
 import { StatusBadge } from "@/components/StatusBadge";
-import { displaySourceName } from "@/lib/event-title";
+import { displaySourceName, eventSourceCredit } from "@/lib/event-title";
 import { eventDates, formatCardDateRange, formatCountryName, formatTimeControl } from "@/lib/format";
 import { countryHref, localizedEventHref } from "@/lib/tournament";
 
@@ -49,7 +49,7 @@ export function EventCard({ copy, event, locale }) {
   const timeControl = formatTimeControl(event.timeControl, locale, copy.card.timeControlTba);
   const timeDetails = [timeControl, roundsLabel(copy, event.roundsCount)].filter(Boolean).join(" - ");
   const sourceInfo = originalSiteInfo(event);
-  const sourceName = displaySourceName(event.source?.name) || event.sourceOrganizerName || copy.event.source;
+  const sourceName = eventSourceCredit(event) || event.sourceOrganizerName || copy.event.source;
 
   return (
     <article className="event-card">

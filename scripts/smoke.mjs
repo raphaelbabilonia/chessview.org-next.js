@@ -191,6 +191,10 @@ await check("event list pages render translations", async () => {
   assert(text.includes("Encontr"), "Spanish event list title missing");
   assert(text.includes(`/es/events/${firstEvent.slug}`), "Event list did not include first event link");
 
+  if (firstEvent._id === "id-fixture-south-primary") {
+    assert(text.includes('<p class="event-card-source">Fixture Federation · PatternChess Events</p>'), "linked calendar missing from card");
+  }
+
   const filtered = await getText("/es/events?country=Argentina&page=2");
   assert(filtered.response.status === 200, `filtered event list returned ${filtered.response.status}`);
   assert(filtered.text.includes("noindex"), "filtered and paginated event list is indexable");
@@ -262,6 +266,9 @@ await check("event detail includes SEO data", async () => {
   assert(text.includes(`/it/events/${firstEvent.slug}`), "event detail canonical URL missing");
   assert(text.includes("application/ld+json"), "JSON-LD missing");
   assert(text.includes("SportsEvent"), "SportsEvent schema missing");
+  if (firstEvent._id === "id-fixture-south-primary") {
+    assert(text.includes("<dd>Fixture Federation · PatternChess Events</dd>"), "linked calendar missing from detail");
+  }
   assert(text.includes(`/es/events/${firstEvent.slug}`), "hreflang alternate for Spanish missing");
 });
 

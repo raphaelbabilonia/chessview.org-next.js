@@ -5,6 +5,7 @@ const futureDate = (days) => new Date(Date.now() + days * 24 * 60 * 60 * 1000).t
 const events = [
   {
     _id: "id-fixture-south-primary",
+    externalLinks: [{ label: "PatternChess Events", type: "external", url: "https://events.patternchess.com/events/99999900001" }],
     city: "Puerto Madryn",
     coordinates: [-65.0385, -42.7692],
     country: "Argentina",

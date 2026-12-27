@@ -191,6 +191,8 @@ For scraper work, use MongoDB persistence with `MEMORY_STORE=false`. For local d
 
 The public app automatically exposes imported tournaments through localized event pages, country pages, source pages, JSON-LD, robots, and the dynamic sitemap.
 
+Event cards and the Source field on event pages credit PatternChess Events when an event retains a matching public PatternChess event link alongside its primary source. The credit is text only. It adds no requests or registration links.
+
 ## Scripts
 
 ```bash
