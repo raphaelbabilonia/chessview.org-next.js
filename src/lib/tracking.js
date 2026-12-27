@@ -57,7 +57,7 @@ export const readAnalyticsConsent = () => {
   try {
     return resolveAnalyticsConsent(currentWindow.localStorage.getItem(ANALYTICS_CONSENT_STORAGE_KEY));
   } catch {
-    return "granted";
+    return "denied";
   }
 };
 
@@ -104,6 +104,7 @@ export const initAnalytics = () => {
     !analyticsIsConfigured() ||
     initialized ||
     !browserWindow() ||
+    readAnalyticsConsent() !== "granted" ||
     suppressAnalyticsForTrafficClass(currentTrafficClass())
   ) {
     return false;
@@ -154,7 +155,7 @@ export const initAnalytics = () => {
       respect_dnt: true,
       cross_subdomain_cookie: false,
       persistence: "localStorage+cookie",
-      opt_out_capturing_by_default: false,
+      opt_out_capturing_by_default: true,
       opt_out_persistence_by_default: true,
       disable_surveys: true,
       enable_recording_console_log: false,
@@ -184,7 +185,7 @@ export const initAnalytics = () => {
       loaded(client) {
         initialized = true;
         if (
-          readAnalyticsConsent() === "denied" ||
+          readAnalyticsConsent() !== "granted" ||
           suppressAnalyticsForTrafficClass(currentTrafficClass())
         ) {
           client.opt_out_capturing();
@@ -230,6 +231,8 @@ export const setAnalyticsConsent = (status) => {
       clearPostHogPersistence();
       lastTrackedPath = "";
     }
+  } else if (status === "granted") {
+    initAnalytics();
   }
 
   emit(ANALYTICS_CONSENT_EVENT, { status });

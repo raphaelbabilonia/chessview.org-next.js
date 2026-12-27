@@ -14,7 +14,7 @@ Do not place production analytics exports, PostHog personal API keys, account cr
 - Session replay: total privacy masking, console capture off, canvas capture off, network capture off, headers and bodies off
 - Replay retention: 30 days
 - Ingestion: first-party `/ingest` proxy to PostHog EU
-- Capture: active by default, disabled for Do Not Track or a stored visitor opt-out
+- Capture: off until the visitor accepts; off with Do Not Track (before 27 December 2026 it was on by default, so later figures count only visitors who accepted)
 
 The private, aggregate-only legacy snapshot is stored outside the repositories. Raw legacy events, visitor hashes, and session hashes were not migrated.
 
@@ -61,7 +61,7 @@ Populate dashboard insights after production events establish the event schema.
 
 ## First 14 days
 
-- Confirm first visits capture one pageview by default and no events occur after opt-out.
+- Confirm that nothing is captured before consent, one pageview after it, and no events after withdrawal.
 - Confirm exactly one `$pageview` per navigation and no legacy tracking API requests.
 - Check that Live Events and replay contain no names, emails, search terms, full outbound URLs, arbitrary query parameters, form content, console logs, or network payloads.
 - Review opt-out rate, bot rate, event volume, replay volume, duplicate rate, and survey frequency.

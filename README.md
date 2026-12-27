@@ -127,7 +127,7 @@ npm run seo:submit-indexnow
 
 ## Privacy-Protected Analytics
 
-The public site uses PostHog Cloud EU when `NEXT_PUBLIC_ANALYTICS_ENABLED=true` and a project token is configured. Analytics is active by default, respects Do Not Track and stored visitor opt-outs, and receives data through the first-party `/ingest` reverse proxy. Visitors can disable or re-enable it from the Analytics controls on the Terms page.
+The public site uses PostHog Cloud EU when `NEXT_PUBLIC_ANALYTICS_ENABLED=true` and a project token is configured. Analytics starts only after the visitor accepts it (EU ePrivacy rules, Garante guidelines of 10 June 2021), respects Do Not Track, and receives data through the first-party `/ingest` reverse proxy. Visitors change their choice from Cookie settings in the footer. Do not turn it on by default again.
 
 Captured signals are limited to query-free page paths, safe UTM values, curated tournament/news/map/collaboration events, strongly masked session replay, performance signals, and optional anonymous multiple-choice survey responses. Search text, names, email addresses, form values, page text, full outbound URLs, request bodies, request headers, and console logs are excluded.
 

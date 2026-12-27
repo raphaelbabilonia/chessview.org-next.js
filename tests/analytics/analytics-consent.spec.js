@@ -66,19 +66,27 @@ test("suppresses explicitly classified test traffic even when the browser looks 
   expect(eventBodies).toEqual([]);
 });
 
-test("captures by default, exposes Terms controls, and stops after opt-out", async ({ page }) => {
+test("captures nothing before consent, then exposes controls and stops after withdrawal", async ({ page }) => {
   const eventBodies = [];
   await installPostHogStub(page, eventBodies);
   await page.goto("/en?email=private@example.com&utm_source=analytics-test");
 
-  await expect(page.getByRole("dialog", { name: "Help us improve ChessView" })).toHaveCount(0);
+  const prompt = page.getByRole("region", { name: "Help us improve ChessView" });
+  await expect(prompt).toBeVisible();
+  await expect(prompt.getByRole("button", { name: "Reject analytics" })).toBeVisible();
+  await page.waitForTimeout(500);
+  expect(eventBodies).toEqual([]);
+  expect(await page.evaluate(() => [document.cookie, ...Object.keys(localStorage), ...Object.keys(sessionStorage)].join(" "))).not.toContain("ph_");
+
+  await prompt.getByRole("button", { name: "Accept analytics" }).click();
+  await expect(prompt).toHaveCount(0);
   await expect.poll(() => pageviewCount(eventBodies)).toBe(1);
   expect(eventBodies.join(" ")).not.toContain("private@example.com");
   expect(decodeURIComponent(eventBodies.join(" "))).toContain("traffic_class");
 
   await page.goto("/en/events");
   await expect.poll(() => pageviewCount(eventBodies)).toBe(2);
-  await expect(page.getByRole("dialog", { name: "Help us improve ChessView" })).toHaveCount(0);
+  await expect(page.getByRole("region", { name: "Help us improve ChessView" })).toHaveCount(0);
 
   const beforeBusinessEvent = eventBodies.length;
   await page.getByRole("link", { name: "See more" }).first().click();
@@ -115,6 +123,18 @@ test("captures by default, exposes Terms controls, and stops after opt-out", asy
   expect(pageviewCount(eventBodies)).toBe(4);
 });
 
+test("a refusal is one click, is remembered and records nothing", async ({ page }) => {
+  const eventBodies = [];
+  await installPostHogStub(page, eventBodies);
+  await page.goto("/en");
+  await page.getByRole("button", { name: "Reject analytics" }).click();
+  await page.goto("/en/events");
+  await page.waitForTimeout(500);
+  await expect(page.getByRole("region", { name: "Help us improve ChessView" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Cookie settings" })).toBeVisible();
+  expect(eventBodies).toEqual([]);
+});
+
 test("preserves a stored rejection and allows re-enabling from Terms", async ({ page }) => {
   const eventBodies = [];
   await installPostHogStub(page, eventBodies);
@@ -128,7 +148,7 @@ test("preserves a stored rejection and allows re-enabling from Terms", async ({ 
 
   await page.waitForTimeout(300);
   expect(pageviewCount(eventBodies)).toBe(0);
-  await expect(page.getByRole("dialog", { name: "Aiutaci a migliorare ChessView" })).toHaveCount(0);
+  await expect(page.getByRole("region", { name: "Aiutaci a migliorare ChessView" })).toHaveCount(0);
 
   await page.getByRole("button", { name: "Apri impostazioni statistiche" }).click();
   const settings = page.getByRole("dialog", { name: "Impostazioni statistiche" });
@@ -137,13 +157,13 @@ test("preserves a stored rejection and allows re-enabling from Terms", async ({ 
   await expect.poll(() => pageviewCount(eventBodies)).toBe(1);
 });
 
-test("respects Do Not Track with default-on analytics", async ({ page }) => {
+test("respects Do Not Track without asking", async ({ page }) => {
   const eventBodies = [];
   await installPostHogStub(page, eventBodies, { doNotTrack: true });
   await page.goto("/en");
 
   await page.waitForTimeout(300);
-  await expect(page.getByRole("dialog", { name: "Help us improve ChessView" })).toHaveCount(0);
+  await expect(page.getByRole("region", { name: "Help us improve ChessView" })).toHaveCount(0);
   expect(pageviewCount(eventBodies)).toBe(0);
 });
 
@@ -151,6 +171,10 @@ test("localizes and shows the anonymous survey only when eligible", async ({ pag
   const eventBodies = [];
   await installPostHogStub(page, eventBodies);
   await page.addInitScript(() => {
+    localStorage.setItem(
+      "chessview_analytics_consent",
+      JSON.stringify({ version: 1, status: "granted", updatedAt: new Date().toISOString() })
+    );
     sessionStorage.setItem("chessview_analytics_pageviews", "2");
     sessionStorage.setItem("chessview_analytics_session_started", new Date(Date.now() - 31_000).toISOString());
   });

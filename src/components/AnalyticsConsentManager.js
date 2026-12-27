@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   analyticsIsConfigured,
@@ -26,6 +27,10 @@ const readSurveyState = () => {
     return null;
   }
 };
+
+// Do Not Track is already an answer: do not ask again.
+const visitorAskedNotToBeTracked = () =>
+  [window.navigator?.doNotTrack, window.doNotTrack].some((value) => value === "1" || value === "yes");
 
 const markSurveyShown = () => {
   try {
@@ -150,7 +155,7 @@ function ResearchSurvey({ consent, copy }) {
   );
 }
 
-export function AnalyticsConsentManager({ copy }) {
+export function AnalyticsConsentManager({ copy, locale }) {
   const [status, setStatus] = useState("loading");
   const [settingsOpen, setSettingsOpen] = useState(false);
   const settingsDialogRef = useRef(null);
@@ -212,6 +217,25 @@ export function AnalyticsConsentManager({ copy }) {
 
   return (
     <>
+      {status === "unknown" && !settingsOpen && !visitorAskedNotToBeTracked() && (
+        <section className="analytics-consent ph-no-capture" role="region" aria-labelledby="analytics-consent-title">
+          <div>
+            <p className="eyebrow">{copy.consent.eyebrow}</p>
+            <h2 id="analytics-consent-title">{copy.consent.title}</h2>
+            <p>{copy.consent.body}</p>
+            <Link href={`/${locale}/privacy`}>{copy.consent.privacy}</Link>
+          </div>
+          <div className="analytics-actions">
+            <button className="button analytics-choice" type="button" onClick={() => choose("denied")}>
+              {copy.consent.reject}
+            </button>
+            <button className="button analytics-choice" type="button" onClick={() => choose("granted")}>
+              {copy.consent.accept}
+            </button>
+          </div>
+        </section>
+      )}
+
       {settingsOpen && (
         <div className="analytics-settings-backdrop ph-no-capture" role="presentation">
           <section

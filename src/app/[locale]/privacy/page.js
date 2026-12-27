@@ -3,7 +3,7 @@ import { isLocale } from "@/i18n/config";
 import { getPrivacyCopy } from "@/i18n/analytics";
 import { pageSeoMetadata } from "@/lib/seo";
 
-const updatedAt = "2026-07-22";
+const updatedAt = "2026-12-27";
 
 export async function generateMetadata({ params }) {
   const { locale } = await params;

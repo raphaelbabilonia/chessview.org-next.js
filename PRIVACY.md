@@ -1,6 +1,6 @@
 # ChessView Privacy and Analytics Policy
 
-Last updated: 2026-07-22
+Last updated: 2026-12-27
 
 This policy is an implementation baseline for the official ChessView hosted service. It must be reviewed by a qualified lawyer before commercial launch, especially where EU/EEA personal data or information about minors is processed.
 
@@ -10,9 +10,9 @@ ChessView may process account, organizer, tournament, registration, public contr
 
 ## Website Analytics
 
-ChessView activates website analytics by default unless a visitor has enabled Do Not Track or previously disabled analytics. Disabling analytics does not limit access to the site.
+Website analytics is optional. It starts only after a visitor accepts it, and never when Do Not Track is on. Rejecting it or withdrawing consent does not limit access to the site.
 
-While analytics is active, ChessView uses PostHog Cloud EU to process:
+After consent, ChessView uses PostHog Cloud EU to process:
 
 - Query-free page paths and safe UTM campaign values.
 - Coarse device, browser, referrer, and location information.
@@ -26,7 +26,7 @@ All text and inputs are masked in session replay. Forms, elements marked private
 
 ## Purpose and Choice
 
-Analytics is used to improve tournament discovery, understand organizer and contributor interest, diagnose usability and performance problems, and evaluate content. Visitors can disable it at any time.
+Analytics is used to improve tournament discovery, understand organizer and contributor interest, diagnose usability and performance problems, and evaluate content. The legal basis is consent, which visitors can withdraw at any time.
 
 ## Provider, Region, and Retention
 
@@ -34,13 +34,13 @@ PostHog acts as an analytics service provider. ChessView uses PostHog's EU cloud
 
 ## Cookies and Local Storage
 
-A technical local-storage record remembers when analytics is disabled. While analytics is active, PostHog may use first-party cookies or local storage to maintain an anonymous visitor and session identifier. Disabling analytics stops capture and clears PostHog browser persistence.
+A technical local-storage record remembers the visitor's choice. After consent, PostHog may use first-party cookies or local storage to maintain an anonymous visitor and session identifier. Rejecting or withdrawing stops capture and clears PostHog browser persistence.
 
-Visitors can open **Analytics controls** on the Terms page at any time to disable or re-enable analytics. ChessView also respects Do Not Track.
+Visitors can open **Cookie settings** in the footer of every page at any time to accept, reject or withdraw. ChessView also respects Do Not Track.
 
 ## Anonymous Research Survey
 
-Visitors with analytics active may see an optional survey asking only about their chess role and visit purpose. It requests no name, contact details, or free text and appears at most once every 90 days.
+Visitors who accepted analytics may see an optional survey asking only about their chess role and visit purpose. It requests no name, contact details, or free text and appears at most once every 90 days.
 
 ## Rights and Contact
 

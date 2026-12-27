@@ -330,8 +330,9 @@ export const parseAnalyticsConsent = (raw) => {
   }
 };
 
-export const resolveAnalyticsConsent = (raw) =>
-  parseAnalyticsConsent(raw) === "denied" ? "denied" : "granted";
+// No identifier, session replay or event before the visitor has said yes
+// (Italian Privacy Code art. 122; Garante cookie guidelines of 10 June 2021).
+export const resolveAnalyticsConsent = (raw) => parseAnalyticsConsent(raw);
 
 export const serializeAnalyticsConsent = (status, updatedAt = new Date().toISOString()) =>
   JSON.stringify({ version: ANALYTICS_CONSENT_VERSION, status, updatedAt });

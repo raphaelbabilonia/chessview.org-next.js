@@ -5,7 +5,7 @@ import { getAnalyticsCopy } from "@/i18n/analytics";
 import { getTermsCopy } from "@/i18n/terms";
 import { pageSeoMetadata } from "@/lib/seo";
 
-const updatedAt = "2026-07-22";
+const updatedAt = "2026-12-27";
 
 export async function generateMetadata({ params }) {
   const { locale } = await params;

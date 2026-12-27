@@ -24,9 +24,9 @@ describe("analytics consent", () => {
     assert.equal(parseAnalyticsConsent("invalid"), "unknown");
   });
 
-  it("defaults to analytics while preserving an explicit rejection", () => {
-    assert.equal(resolveAnalyticsConsent(null), "granted");
-    assert.equal(resolveAnalyticsConsent("invalid"), "granted");
+  it("records nothing until the visitor has said yes", () => {
+    assert.equal(resolveAnalyticsConsent(null), "unknown");
+    assert.equal(resolveAnalyticsConsent("invalid"), "unknown");
     assert.equal(resolveAnalyticsConsent(serializeAnalyticsConsent("granted")), "granted");
     assert.equal(resolveAnalyticsConsent(serializeAnalyticsConsent("denied")), "denied");
   });
